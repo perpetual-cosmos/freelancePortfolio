@@ -39,7 +39,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const study = caseStudies[resolvedParams.slug];
   if (!study) return { title: 'Case Study Not Found | TheUniPick' };
 
-  const metaTitle = study.seo?.metaTitle || `${study.title} Case Study | TheUniPick`;
+  // Google truncates around 60 characters. Drop the brand suffix rather than
+  // lose the descriptive half of the title.
+  const fitTitle = (t: string) =>
+    t.length <= 60 ? t : t.replace(/\s*\|\s*TheUniPick\s*$/i, '').trim();
+  const metaTitle = fitTitle(study.seo?.metaTitle || `${study.title} Case Study | TheUniPick`);
   const metaDescription = study.seo?.metaDescription || study.tagline;
 
   return {
@@ -663,6 +667,47 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                     <div className="text-sm text-neutral-200">{item}</div>
                   </div>
                 ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {study.engagement && (
+        <section className="py-12 border-t border-white/5">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
+            <div className="p-8 rounded-3xl bg-white/[0.02] border border-white/10">
+              <div className="text-xs font-mono font-bold text-primary uppercase tracking-widest mb-2">
+                {study.engagement.eyebrow}
+              </div>
+              <h3 className="text-xl font-bold text-white font-display mb-3">
+                {study.engagement.title}
+              </h3>
+              <p className="text-sm text-neutral-300 mb-6 max-w-[70ch] leading-relaxed">
+                {study.engagement.intro}
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {study.engagement.steps.map((item, i) =>
+                  item.slug === resolvedParams.slug ? (
+                    <div key={item.slug} className="p-4 rounded-xl bg-primary/10 border border-primary/30">
+                      <div className="text-xs font-bold text-primary mb-1 font-mono">
+                        0{i + 1} &middot; You are here
+                      </div>
+                      <div className="text-sm font-semibold text-white mb-1">{item.label}</div>
+                      <div className="text-xs text-neutral-400 leading-relaxed">{item.summary}</div>
+                    </div>
+                  ) : (
+                    <Link
+                      key={item.slug}
+                      href={`/case-study/${item.slug}`}
+                      className="block p-4 rounded-xl bg-white/[0.02] border border-white/5 hover:border-primary/30 transition-colors"
+                    >
+                      <div className="text-xs font-bold text-primary mb-1 font-mono">0{i + 1}</div>
+                      <div className="text-sm font-semibold text-white mb-1">{item.label}</div>
+                      <div className="text-xs text-neutral-400 leading-relaxed">{item.summary}</div>
+                    </Link>
+                  )
+                )}
               </div>
             </div>
           </div>

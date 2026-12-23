@@ -16,7 +16,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return { title: { absolute: 'Article Not Found | TheUniPick' } };
   }
 
-  const metaTitle = `${post.title} | TheUniPick Blog`;
+  // Google truncates around 60 characters, so only add the blog suffix when the
+  // whole title still fits. metaTitle, when set, overrides the H1 for the tag.
+  const base = post.metaTitle || post.title;
+  const withSuffix = `${base} | TheUniPick Blog`;
+  const metaTitle = withSuffix.length <= 60 ? withSuffix : base;
   const metaDescription = post.description || post.hook;
 
   return {

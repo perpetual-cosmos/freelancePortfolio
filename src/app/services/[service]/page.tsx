@@ -16,8 +16,20 @@ export async function generateMetadata({ params }: { params: Promise<{ service: 
     return { title: 'Service Not Found | TheUniPick' };
   }
 
-  const metaTitle = `${service.title} Services | Tarun Singh · TheUniPick`;
-  const metaDescription = `${service.description} ${service.tagline}. Professional full-stack & growth engineering by Tarun Singh.`;
+  const fullTitle = `${service.title} Services | Tarun Singh · TheUniPick`;
+  const metaTitle =
+    fullTitle.length <= 60 ? fullTitle : `${service.title} Services | TheUniPick`;
+  // Google truncates around 160 characters. Build up to that and stop on a word
+  // boundary, rather than concatenating everything and losing the tail.
+  const clamp = (text: string, max = 155) => {
+    const t = text.replace(/\s+/g, ' ').trim();
+    if (t.length <= max) return t;
+    const cut = t.slice(0, max);
+    return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\s]+$/, '') + '.';
+  };
+  const metaDescription = clamp(
+    `${service.description} ${service.tagline}`.replace(/\.\s*\./g, '.')
+  );
 
   return {
     title: { absolute: metaTitle },

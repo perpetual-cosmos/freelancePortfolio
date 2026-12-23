@@ -27,6 +27,44 @@ export interface CaseStudySEO {
   openGraphDescription?: string;
 }
 
+export interface EngagementStep {
+  slug: string;
+  label: string;
+  summary: string;
+}
+
+/** A single client relationship told across several case studies. */
+export interface Engagement {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  steps: EngagementStep[];
+}
+
+export const insurtechEngagement: Engagement = {
+  eyebrow: 'One client, three systems',
+  title: 'How this engagement grew',
+  intro:
+    'This did not begin as a platform. It began as one website. Each system that followed was won by shipping the previous one properly, not by pitching the next one.',
+  steps: [
+    {
+      slug: 'bima-vivad',
+      label: 'First: the website',
+      summary: 'A claim-resolution platform and public site, built in a ten-week production run.',
+    },
+    {
+      slug: 'claimpilot',
+      label: 'Then: the operations app',
+      summary: 'A desktop claims-management application for the team working the cases.',
+    },
+    {
+      slug: 'bimapay',
+      label: 'Then: the payments layer',
+      summary: 'A recurring e-NACH mandate dashboard, shipped across four releases.',
+    },
+  ],
+};
+
 export interface CaseStudy {
   id: string;
   title: string;
@@ -39,6 +77,8 @@ export interface CaseStudy {
   tagline: string;
   heroImage: string;
   stats: { label: string; value: string; trend?: string }[];
+  /** Set when this study is one chapter of a longer client relationship. */
+  engagement?: Engagement;
   aboutClient?: string;
   executiveSummary?: string;
   discoveryProcess?: string;
@@ -75,6 +115,7 @@ export interface CaseStudy {
 
 export const caseStudies: Record<string, CaseStudy> = {
   "claimpilot": {
+    engagement: insurtechEngagement,
     id: "claimpilot",
     title: "ClaimPilot",
     client: "InsurTech Enterprise",
@@ -1081,6 +1122,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     }
   },
   "bima-vivad": {
+    engagement: insurtechEngagement,
     id: "bima-vivad",
     title: "Bima Vivad",
     client: "Bima Vivad Advisory Services",
@@ -1203,6 +1245,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     }
   },
   "bimapay": {
+    engagement: insurtechEngagement,
     id: "bimapay",
     title: "Bimapay",
     client: "Bimavivad Pvt Ltd",
@@ -1267,7 +1310,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     testimonial: { quote: "", author: "", role: "", image: "", verified: false },
     gallery: [],
     seo: {
-      metaTitle: "Bimapay Case Study | e-NACH Mandate & Recurring Payments Dashboard | TheUniPick",
+      metaTitle: "Bimapay Case Study | e-NACH Mandates & Recurring Payments",
       metaDescription: "How TheUniPick built Bimapay, a desktop and web e-NACH / UPI AutoPay mandate dashboard with NPCI-level revocation, Razorpay integration and an OTP security gate.",
       secondaryKeywords: ["e-NACH mandate dashboard", "recurring payments software", "Razorpay NPCI integration", "UPI AutoPay management", "custom fintech dashboard India"]
     }
@@ -1337,7 +1380,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     testimonial: { quote: "", author: "", role: "", image: "", verified: false },
     gallery: [],
     seo: {
-      metaTitle: "Attendance Kiosk Case Study | Face-Recognition Attendance System | TheUniPick",
+      metaTitle: "Attendance Kiosk | Face-Recognition Attendance System",
       metaDescription: "How TheUniPick built a face-recognition attendance kiosk with anti-spoofing, an offline-first queue and payroll sync, using Python, PySide6 and OpenCV.",
       secondaryKeywords: ["face recognition attendance system", "biometric attendance software India", "anti-spoofing attendance", "custom attendance kiosk", "attendance payroll software"]
     }
@@ -1407,7 +1450,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     testimonial: { quote: "", author: "", role: "", image: "", verified: false },
     gallery: [],
     seo: {
-      metaTitle: "BillTrackr Case Study | Multi-Tenant Expense Tracking PWA | TheUniPick",
+      metaTitle: "BillTrackr Case Study | Multi-Tenant Expense Tracking PWA",
       metaDescription: "How TheUniPick built BillTrackr, a mobile-first multi-tenant expense-tracking PWA with receipt capture, QR decoding and owner approvals on Next.js.",
       secondaryKeywords: ["expense tracking app development", "multi-tenant PWA", "receipt capture app", "custom expense management software", "Next.js PWA development"]
     }
@@ -1478,7 +1521,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     testimonial: { quote: "", author: "", role: "", image: "", verified: false },
     gallery: [],
     seo: {
-      metaTitle: "ReviewGini Case Study | Google Review Growth SaaS | TheUniPick",
+      metaTitle: "ReviewGini Case Study | Google Review Growth SaaS",
       metaDescription: "How TheUniPick built ReviewGini, a Google-review growth SaaS with smart sentiment routing, per-business pages and AI-assisted review wording.",
       secondaryKeywords: ["google review software", "review collection SaaS", "reputation management tool", "SaaS development India", "AI review generator"]
     }

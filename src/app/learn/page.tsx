@@ -5,8 +5,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: 'Developer Glossary & Learning Center | TheUnipick',
-  description: 'Understand the technical terms behind modern web development and AI automation.',
+  // absolute: the root layout already appends "| TheUniPick"
+  title: { absolute: 'Developer Glossary & Learning Center | TheUniPick' },
+  description: 'Plain-English explanations of the technical terms behind modern web development, AI automation and site performance.',
+  alternates: { canonical: 'https://www.theunipick.com/learn' },
 };
 
 const glossaryTerms = [

@@ -2,6 +2,8 @@ export interface BlogPost {
   id: number;
   slug: string;
   title: string;
+  /** Optional shorter title for the <title> tag; the H1 still uses `title`. */
+  metaTitle?: string;
   topic: string;
   hook: string;
   fullScript: string;
@@ -19,6 +21,7 @@ const blogs: BlogPost[] = [
   {
     id: 1,
     slug: 'how-much-does-shopify-website-cost-india-2026',
+    metaTitle: 'Shopify Website Cost in India: 2026 Price Guide',
     title: 'How Much Does a Shopify Website Cost in India? (2026 Price Guide)',
     topic: 'Shopify Website Cost & Pricing Breakdown in India (2026)',
     primaryKeyword: 'how much does Shopify website cost India',
@@ -59,6 +62,7 @@ Are you planning to build a new Shopify store or overhaul an existing one? Conta
   {
     id: 2,
     slug: 'agency-vs-freelance-developer-for-startups',
+    metaTitle: 'Agency vs Freelance Developer: Which Is Better for Startups?',
     title: 'Agency vs. Freelance Developer: Which is Better for Your Startup in 2026?',
     topic: 'Hiring Strategy: Digital Agency vs. Freelance Developer for Startups',
     primaryKeyword: 'agency vs freelancer for startups',
@@ -166,6 +170,7 @@ Which backend are you betting on for your next project? Let me know in the comme
   {
     id: 5,
     slug: 'pragmatic-llm-integration-saas',
+    metaTitle: 'LLM Integration for SaaS: Do This Instead of a Chatbot',
     title: "Stop Building AI Chatbots! Do This Instead (LLM SaaS Integration)",
     topic: 'How to Pragmatically Integrate LLMs into Your SaaS Product',
     primaryKeyword: 'LLM integration SaaS',
@@ -510,7 +515,7 @@ docker run --rm -e POSTGRES_PASSWORD=x -p 5432:5432 postgres:16
 ~~~
 
 Ask for the script at tarun@theunipick.com and it will be sent back the same day, along with the correction script and both full transcripts.`,
-    description: "Three Postgres access-control bugs that pass code review: a table-level grant that exposes every column, a public anon role reading personal data, and an audit log that keeps what the live row hides. Each shown failing and fixed, with real psql output and an audit query for CI.",
+    description: "Three Postgres access-control bugs that pass code review, each shown failing and then fixed with column-level grants, with real psql output and an audit query for CI.",
     tags: ['PostgreSQL', 'Row Level Security', 'Column Level Grants', 'Database Security', 'Supabase', 'Access Control', 'Engineering Teardown'],
     category: 'ENGINEERING',
     date: 'December 19, 2026',

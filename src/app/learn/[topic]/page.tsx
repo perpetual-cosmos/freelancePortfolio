@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
@@ -58,8 +59,21 @@ export function generateStaticParams() {
   }));
 }
 
-export default function TopicPage({ params }: { params: { topic: string } }) {
-  const data = topicsData[params.topic];
+export async function generateMetadata({ params }: { params: Promise<{ topic: string }> }): Promise<Metadata> {
+  const { topic } = await params;
+  const data = topicsData[topic];
+  if (!data) return { title: { absolute: 'Topic Not Found | TheUniPick' } };
+  const t = data.title.length > 42 ? data.title : `${data.title} | TheUniPick`;
+  return {
+    title: { absolute: t },
+    description: data.intro ? String(data.intro).slice(0, 155) : undefined,
+    alternates: { canonical: `https://www.theunipick.com/learn/${topic}` },
+  };
+}
+
+export default async function TopicPage({ params }: { params: Promise<{ topic: string }> }) {
+  const { topic } = await params;
+  const data = topicsData[topic];
 
   if (!data) {
     notFound();

@@ -5,7 +5,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: 'Free Website & SEO Audit | TheUniPick',
+  // absolute: the root layout already appends "| TheUniPick"
+  title: { absolute: 'Free Website & SEO Audit | TheUniPick' },
   description: 'Get a free 20-point technical, SEO, and conversion audit for your website. Delivered in 48 hours.',
   robots: { index: false, follow: true },
 };

@@ -25,18 +25,24 @@ export function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }: { params: { industry: string } }): Metadata {
-  const data = industriesData[params.industry];
-  if (!data) return { title: 'Industry Not Found | TheUniPick' };
+const fitTitle = (t: string) =>
+  t.length <= 60 ? t : t.replace(/\s*\|\s*TheUniPick\s*$/i, '').trim();
+
+export async function generateMetadata({ params }: { params: Promise<{ industry: string }> }): Promise<Metadata> {
+  const { industry } = await params;
+  const data = industriesData[industry];
+  if (!data) return { title: { absolute: 'Industry Not Found | TheUniPick' } };
   return {
-    title: { absolute: `${data.title} — Custom Software, Web & AI | TheUniPick` },
+    // keep it inside Google's ~60 character cut, brand first to go
+    title: { absolute: fitTitle(`${data.title} — Custom Software, Web & AI | TheUniPick`) },
     description: data.desc,
-    alternates: { canonical: `https://www.theunipick.com/industries/${params.industry}` },
+    alternates: { canonical: `https://www.theunipick.com/industries/${industry}` },
   };
 }
 
-export default function IndustryPage({ params }: { params: { industry: string } }) {
-  const data = industriesData[params.industry];
+export default async function IndustryPage({ params }: { params: Promise<{ industry: string }> }) {
+  const { industry } = await params;
+  const data = industriesData[industry];
 
   if (!data) {
     notFound();
