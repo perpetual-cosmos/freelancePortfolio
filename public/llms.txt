@@ -1,0 +1,29 @@
+# TheUniPick Studio
+
+> TheUniPick Studio, founded by Tarun Singh in Kanpur, India, builds custom software, startup MVPs, SaaS platforms, mobile apps, AI automation and high-performance websites for clients in India and worldwide.
+
+TheUniPick is a founder-led software studio (not a freelancer) that ships production-grade digital products. Work spans custom desktop and web software, startup MVPs, multi-tenant SaaS, cross-platform mobile apps (React Native), AI automation, and technical SEO. Core stack: Next.js, React, TypeScript, Node.js, React Native, Electron, PostgreSQL, Supabase and Python, with AI via OpenAI and Google Gemini.
+
+Indian clients are quoted in INR, international clients in USD. The studio works remotely with clients in India and abroad.
+
+## Services
+- [Custom Software Development](https://www.theunipick.com/services/custom-software-development): bespoke desktop and web software for operations off-the-shelf tools cannot handle. From ₹1,25,000.
+- [MVP Development for Startups](https://www.theunipick.com/services/mvp-development): launch-ready MVPs across web, mobile and desktop, built to demo, raise and scale. From ₹2,75,000.
+- [SaaS Development](https://www.theunipick.com/services/saas-development): multi-tenant SaaS with subscriptions, roles, dashboards and analytics. MVP-first from ₹2,75,000.
+- [Mobile App Development](https://www.theunipick.com/services/mobile-app-development): cross-platform Android and iOS apps with React Native. From ₹2,75,000.
+- [AI & Workflow Automation](https://www.theunipick.com/services/ai-automation): n8n and Make pipelines, OpenAI assistants, WhatsApp bots, CRM sync. From ₹15,000.
+- [Full-Stack Web Development](https://www.theunipick.com/services/web-development): Next.js web apps and high-performance websites. From ₹10,000.
+- [Shopify & E-Commerce](https://www.theunipick.com/services/shopify-development): custom Shopify themes and headless stores. From ₹30,000.
+- [Technical SEO & Performance](https://www.theunipick.com/services/seo-services): audits, schema, Core Web Vitals, keyword strategy. From ₹5,000.
+
+## Key pages
+- [Services](https://www.theunipick.com/services)
+- [Portfolio and case studies](https://www.theunipick.com/portfolio)
+- [Pricing](https://www.theunipick.com/pricing)
+- [About Tarun Singh, founder](https://www.theunipick.com/about)
+- [Contact](https://www.theunipick.com/contact)
+
+## Contact
+- Email: contact@theunipick.com
+- Website: https://www.theunipick.com
+- Location: Kanpur, India (works remotely, India and worldwide)

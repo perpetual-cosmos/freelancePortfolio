@@ -43,16 +43,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const metaDescription = study.seo?.metaDescription || study.tagline;
 
   return {
-    title: metaTitle,
+    title: { absolute: metaTitle },
     description: metaDescription,
     keywords: study.seo?.secondaryKeywords || [study.industry, ...study.technologies],
     alternates: {
-      canonical: `https://theunipick.com/case-study/${resolvedParams.slug}`,
+      canonical: `https://www.theunipick.com/case-study/${resolvedParams.slug}`,
     },
     openGraph: {
       title: study.seo?.openGraphTitle || metaTitle,
       description: study.seo?.openGraphDescription || metaDescription,
-      url: `https://theunipick.com/case-study/${resolvedParams.slug}`,
+      url: `https://www.theunipick.com/case-study/${resolvedParams.slug}`,
       siteName: 'TheUniPick',
       images: [{ url: study.heroImage, width: 1200, height: 630, alt: study.title }],
       type: 'article',
@@ -86,46 +86,46 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const jsonLdGraph: Record<string, any>[] = [
     {
       '@type': 'Article',
-      '@id': `https://theunipick.com/case-study/${slug}#article`,
+      '@id': `https://www.theunipick.com/case-study/${slug}#article`,
       'headline': study.seo?.metaTitle || study.title,
       'description': study.seo?.metaDescription || study.tagline,
-      'image': `https://theunipick.com${study.heroImage}`,
+      'image': `https://www.theunipick.com${study.heroImage}`,
       'author': {
         '@type': 'Person',
         'name': 'Tarun Singh',
-        'url': 'https://theunipick.com',
+        'url': 'https://www.theunipick.com',
       },
       'publisher': {
         '@type': 'Organization',
         'name': 'TheUniPick Studio',
         'logo': {
           '@type': 'ImageObject',
-          'url': 'https://theunipick.com/theunipicklogo.png',
+          'url': 'https://www.theunipick.com/theunipicklogo.png',
         },
       },
-      'mainEntityOfPage': `https://theunipick.com/case-study/${slug}`,
+      'mainEntityOfPage': `https://www.theunipick.com/case-study/${slug}`,
     },
     {
       '@type': 'BreadcrumbList',
-      '@id': `https://theunipick.com/case-study/${slug}#breadcrumb`,
+      '@id': `https://www.theunipick.com/case-study/${slug}#breadcrumb`,
       'itemListElement': [
         {
           '@type': 'ListItem',
           'position': 1,
           'name': 'Home',
-          'item': 'https://theunipick.com',
+          'item': 'https://www.theunipick.com',
         },
         {
           '@type': 'ListItem',
           'position': 2,
           'name': 'Portfolio',
-          'item': 'https://theunipick.com/portfolio',
+          'item': 'https://www.theunipick.com/portfolio',
         },
         {
           '@type': 'ListItem',
           'position': 3,
           'name': study.title,
-          'item': `https://theunipick.com/case-study/${slug}`,
+          'item': `https://www.theunipick.com/case-study/${slug}`,
         },
       ],
     },
@@ -134,7 +134,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   if (study.faqs && study.faqs.length > 0) {
     jsonLdGraph.push({
       '@type': 'FAQPage',
-      '@id': `https://theunipick.com/case-study/${slug}#faq`,
+      '@id': `https://www.theunipick.com/case-study/${slug}#faq`,
       'mainEntity': study.faqs.map((faq) => ({
         '@type': 'Question',
         'name': faq.question,
@@ -677,6 +677,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
 
           {/* Testimonial Card */}
+          {study.testimonial?.quote && (
           <div className="max-w-3xl mx-auto text-center mb-16 p-8 sm:p-12 rounded-3xl bg-white/[0.03] border border-white/10 shadow-2xl relative overflow-hidden">
             <Quote className="w-12 h-12 mx-auto text-primary/30 mb-6" />
             <p className="text-base sm:text-lg lg:text-xl font-medium leading-relaxed tracking-tight mb-8 text-neutral-100 italic">
@@ -709,6 +710,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               </div>
             </div>
           </div>
+          )}
 
           {/* Tech Stack Pills */}
           <div className="text-center max-w-2xl mx-auto">

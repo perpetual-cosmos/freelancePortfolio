@@ -252,6 +252,111 @@ const servicesData: ServiceData[] = [
       { q: 'Is employee salary data encrypted and secure?', a: 'Yes. Salary structures, bank account details, and PAN/Aadhaar information are stored using AES-256 encryption with restricted role-based database access.' },
       { q: 'Can custom payroll handle contractor payments and freelancers?', a: 'Yes. Our systems support dual payment workflows for full-time salaried staff (TDS u/s 192) and independent contractors/freelancers (TDS u/s 194J/194C).' }
     ]
+  },
+  {
+    slug: 'mvp-development',
+    title: 'MVP Development for Startups',
+    tagline: 'Launch-ready MVPs in weeks, built to demo, raise and scale',
+    color: '#7c3aed',
+    category: 'Product & MVP',
+    description: 'Custom MVPs for startups across web, mobile and desktop. Led by Tarun Singh, TheUniPick Studio takes an idea to a working, demoable product with authentication, roles, billing, dashboards and real third-party integrations, built on Next.js, React, Node.js and React Native, so founders can put it in front of users and investors fast.',
+    features: [
+      { title: 'Rapid Scoping & Architecture', desc: 'Turn your idea into a tight v1 scope, data model, and build plan in days, not weeks.' },
+      { title: 'Core Product Build', desc: 'The features that prove your value, built clean so they scale beyond the MVP.' },
+      { title: 'Auth, Roles & Billing', desc: 'Secure sign-in, role-based access, and Razorpay / Stripe subscriptions or one-time payments.' },
+      { title: 'Admin Dashboard & Analytics', desc: 'An operations panel and usage analytics so you can run and measure the product from day one.' },
+      { title: 'Third-Party Integrations', desc: 'Payments, email/SMS, maps, AI and the APIs your product needs to feel complete.' },
+      { title: 'Deploy & Full Handover', desc: 'Shipped to production on your own accounts, with code, docs and credentials handed over.' }
+    ],
+    pricing: 'Startup MVP from ₹2,75,000 · phased milestones (40 / 40 / 20)',
+    startingPrice: '₹2,75,000',
+    outcome: 'Built production MVPs spanning web, desktop and mobile, including a claims-management workstation, a multi-tenant expense tracker, and a vehicle-safety platform.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'React Native', 'PostgreSQL', 'Supabase'],
+    specs: { Timeline: '3-6 weeks', Platforms: 'Web / Mobile / Desktop', Billing: 'Razorpay / Stripe', Handover: 'Full code + accounts' },
+    faq: [
+      { q: 'How fast can you ship an MVP?', a: 'A focused MVP typically ships in 3-6 weeks, depending on the number of core flows and integrations. We scope a tight v1 first so you launch quickly and add the rest later.' },
+      { q: 'Will the MVP scale, or will we have to rebuild it?', a: 'We build on production-grade foundations (Next.js, TypeScript, PostgreSQL), so the MVP grows into the full product instead of being thrown away after funding.' },
+      { q: 'Do I own the code and accounts?', a: 'Yes. All code, hosting, domain and third-party accounts are created in your name and handed over fully on completion.' },
+      { q: 'Can you build web and mobile together?', a: 'Yes. We build web apps with Next.js and cross-platform mobile apps with React Native, often sharing one backend API.' }
+    ]
+  },
+  {
+    slug: 'custom-software-development',
+    title: 'Custom Software Development',
+    tagline: 'Business software built around your workflow, not the other way round',
+    color: '#4f46e5',
+    category: 'Enterprise Systems',
+    description: 'Bespoke desktop and web software for operations that off-the-shelf tools cannot handle: case management, payments and mandates, attendance and payroll, internal portals and dashboards. Built by Tarun Singh with Next.js, Node.js, Electron and PostgreSQL, with AI, OCR and automation added where they genuinely save time.',
+    features: [
+      { title: 'Desktop & Web Applications', desc: 'Electron desktop tools and Next.js web apps tailored to how your team actually works.' },
+      { title: 'Workflow & Pipeline Engines', desc: 'Stage-based pipelines, approvals, role gating and audit logs for real business processes.' },
+      { title: 'Payments & Compliance', desc: 'Razorpay / NPCI e-mandates, GST invoicing, OTP flows and encrypted financial data.' },
+      { title: 'AI & OCR Where It Helps', desc: 'Document OCR, AI drafting and assistants integrated into the workflow, not bolted on.' },
+      { title: 'Secure Data Ownership', desc: 'Role-based access, encryption and the option to self-host, so your data stays yours.' },
+      { title: 'Integrations & Reporting', desc: 'Connect to your existing tools and generate the reports your business runs on.' }
+    ],
+    pricing: 'Custom software / internal tools from ₹1,25,000 · larger systems quoted after a call',
+    startingPrice: '₹1,25,000',
+    outcome: 'Delivered custom desktop and web software including an AI-assisted case-management platform, an e-NACH recurring-mandate dashboard, and a biometric attendance and payroll system.',
+    stack: ['Electron', 'Next.js', 'React', 'Node.js', 'PostgreSQL', 'Supabase', 'Python'],
+    specs: { Delivery: '3-8 weeks', Platforms: 'Desktop / Web', Security: 'RBAC + encryption', Hosting: 'Cloud or self-host' },
+    faq: [
+      { q: 'Why build custom software instead of using a SaaS tool?', a: 'When your process does not fit an off-the-shelf tool, custom software removes per-seat fees, gives you full data ownership, and matches your exact workflow, which usually pays back quickly in saved time.' },
+      { q: 'Can you integrate with the tools we already use?', a: 'Yes. We integrate payment gateways, WhatsApp/SMS, accounting tools, and internal APIs so the software fits into your existing stack.' },
+      { q: 'Can it run on our own servers?', a: 'Yes. We can deploy to your cloud or on-premise with role-based access and encrypted storage for sensitive data.' }
+    ]
+  },
+  {
+    slug: 'saas-development',
+    title: 'SaaS Development',
+    tagline: 'Multi-tenant SaaS products, from v1 to scale',
+    color: '#0d9488',
+    category: 'Product & MVP',
+    description: 'Multi-tenant SaaS products with subscriptions, role-based access, dashboards and analytics, built to onboard customers and grow. TheUniPick Studio has built and operates its own live SaaS products, so you get a partner who has shipped and run SaaS, not just built one once.',
+    features: [
+      { title: 'Multi-Tenant Architecture', desc: 'Secure tenant isolation, per-account data and configuration built in from day one.' },
+      { title: 'Subscriptions & Billing', desc: 'Plans, trials, metering and recurring billing via Razorpay / Stripe.' },
+      { title: 'Auth, Roles & Teams', desc: 'Sign-up, SSO-ready auth, team accounts and granular role-based permissions.' },
+      { title: 'Dashboards & Analytics', desc: 'Customer-facing dashboards and internal analytics to track usage and growth.' },
+      { title: 'Onboarding & Self-Serve', desc: 'Self-serve sign-up, onboarding flows and in-app guidance to convert users.' },
+      { title: 'Scalable Cloud Backend', desc: 'APIs, queues and a database layer that holds up as your customer base grows.' }
+    ],
+    pricing: 'SaaS v1 from ₹6,00,000 · or start MVP-first from ₹2,75,000',
+    startingPrice: '₹2,75,000',
+    outcome: 'Built and operate live SaaS products, including a Google-review growth platform and a partner shared-moments app that reached users across 70+ countries organically.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'Supabase', 'PostgreSQL', 'OpenAI'],
+    specs: { Model: 'Multi-tenant', Billing: 'Subscriptions', Delivery: 'MVP 3-6 wks / v1 phased', Scale: 'Cloud-native' },
+    faq: [
+      { q: 'Should we start with an MVP or a full SaaS v1?', a: 'Most startups start MVP-first to validate with real users, then expand to the full multi-tenant v1. We can do either, and the MVP is built so it grows into v1.' },
+      { q: 'Do you handle subscription billing?', a: 'Yes. We implement plans, trials, upgrades and recurring billing with Razorpay or Stripe, including webhooks and invoice handling.' },
+      { q: 'Have you actually run a SaaS, not just built one?', a: 'Yes. We build and operate our own live SaaS products, so we understand onboarding, retention and the operational side, not only the code.' }
+    ]
+  },
+  {
+    slug: 'mobile-app-development',
+    title: 'Mobile App Development',
+    tagline: 'Cross-platform Android & iOS apps with React Native',
+    color: '#db2777',
+    category: 'Mobile',
+    description: 'Cross-platform mobile apps for Android and iOS built with React Native and Expo: one codebase, both stores. Authentication, payments, maps, notifications, QR and a solid backend API, delivered to the Play Store and App Store.',
+    features: [
+      { title: 'One Codebase, Both Stores', desc: 'React Native / Expo apps that ship to Android and iOS from a single codebase.' },
+      { title: 'Auth, Payments & Profiles', desc: 'Secure sign-in, in-app payments, and user profiles wired to your backend.' },
+      { title: 'Maps, QR & Notifications', desc: 'Location features, QR scanning and push notifications for real-world workflows.' },
+      { title: 'Backend & APIs', desc: 'A dedicated API, database and real-time services powering the app.' },
+      { title: 'Offline & Sync', desc: 'Offline-first behaviour with reliable background sync where your users need it.' },
+      { title: 'Store Submission & Handover', desc: 'Build, submit and hand over the app on your own Play and App Store accounts.' }
+    ],
+    pricing: 'Cross-platform mobile app from ₹2,75,000 · phased milestones',
+    startingPrice: '₹2,75,000',
+    outcome: 'Built cross-platform mobile apps including a vehicle-safety platform with QR-based emergency calling, masked telephony and traffic-challan payments.',
+    stack: ['React Native', 'Expo', 'TypeScript', 'Node.js', 'Fastify', 'PostgreSQL', 'Redis'],
+    specs: { Platforms: 'Android + iOS', Framework: 'React Native / Expo', Delivery: 'Phased, 4-8 wks+', Stores: 'Play + App Store' },
+    faq: [
+      { q: 'Do you build separate apps for Android and iOS?', a: 'No, we use React Native so one codebase serves both Android and iOS, which is faster to build and cheaper to maintain while still feeling native.' },
+      { q: 'Can the app use payments, maps and notifications?', a: 'Yes. We integrate in-app payments, maps and location, push notifications, QR scanning and other native capabilities as your app needs them.' },
+      { q: 'Will you publish it to the stores for us?', a: 'Yes. We handle the build and store submission, and the app is published on your own Google Play and Apple App Store accounts.' }
+    ]
   }
 ];
 

@@ -29,7 +29,7 @@ const Hero = () => {
           {/* Top Pill Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F3E8FF] border border-[#E9D5FF] text-[#9333EA] font-extrabold text-[0.68rem] sm:text-[0.74rem] tracking-wider uppercase mb-6 shadow-sm">
             <Sparkles size={14} className="text-[#9333EA]" />
-            <span>TARUN SINGH • FREELANCE FULL STACK ENGINEER & SEO LEAD</span>
+            <span>THEUNIPICK STUDIO • CUSTOM SOFTWARE, MVPs & AI • FOUNDER TARUN SINGH</span>
           </div>
 
           {/* Main Headline */}
@@ -90,16 +90,16 @@ const Hero = () => {
 
           {/* Subtext */}
           <p className="text-slate-600 text-base sm:text-lg font-medium leading-relaxed max-w-[540px] mb-8">
-            From Next.js web apps to custom Shopify stores, n8n AI automations to Technical SEO  Tarun Singh & TheUnipick Studio ship high-performing digital products built for revenue growth.
+            From startup MVPs and custom software to SaaS platforms, mobile apps and AI automation, Tarun Singh & TheUniPick Studio ship production-grade digital products built for revenue growth.
           </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-10">
             <Link
-              href="/audit"
+              href="/contact"
               className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#D946EF] text-white font-bold text-sm tracking-wide shadow-[0_10px_30px_-5px_rgba(147,51,234,0.4)] hover:shadow-[0_15px_35px_-5px_rgba(147,51,234,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
             >
-              Get Free Website Audit <ArrowRight size={18} />
+              Start Your Project <ArrowRight size={18} />
             </Link>
             <Link
               href="/hire"

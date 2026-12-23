@@ -2,6 +2,7 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import { ArrowRight, Check } from 'lucide-react';
 import Link from 'next/link';
+import type { Metadata } from 'next';
 
 const industriesData: Record<string, { title: string, desc: string }> = {
   'ecommerce': {
@@ -22,6 +23,16 @@ export function generateStaticParams() {
   return Object.keys(industriesData).map((industry) => ({
     industry,
   }));
+}
+
+export function generateMetadata({ params }: { params: { industry: string } }): Metadata {
+  const data = industriesData[params.industry];
+  if (!data) return { title: 'Industry Not Found | TheUniPick' };
+  return {
+    title: { absolute: `${data.title} — Custom Software, Web & AI | TheUniPick` },
+    description: data.desc,
+    alternates: { canonical: `https://www.theunipick.com/industries/${params.industry}` },
+  };
 }
 
 export default function IndustryPage({ params }: { params: { industry: string } }) {

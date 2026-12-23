@@ -17,6 +17,32 @@ interface Section {
   content: string;
 }
 
+type Chunk =
+  | { kind: 'text'; body: string }
+  | { kind: 'code'; label: string; body: string };
+
+// Splits a section's text into paragraphs and fenced code blocks.
+// A block is delimited by ~~~ (not backticks, because fullScript is a template
+// literal). The text on the opening fence line, if any, becomes the block label.
+function splitChunks(content: string): Chunk[] {
+  const out: Chunk[] = [];
+  content.split('~~~').forEach((part, i) => {
+    if (i % 2 === 1) {
+      const nl = part.indexOf('\n');
+      const label = nl === -1 ? '' : part.slice(0, nl).trim();
+      const body = nl === -1 ? part : part.slice(nl + 1);
+      out.push({ kind: 'code', label, body: body.replace(/\s+$/, '') });
+    } else {
+      part
+        .split('\n\n')
+        .map(t => t.trim())
+        .filter(Boolean)
+        .forEach(t => out.push({ kind: 'text', body: t }));
+    }
+  });
+  return out;
+}
+
 function parseScript(script: string): Section[] {
   const blocks = script.split(/\[([A-Z &]+)\]\n+/g).filter(Boolean);
   const sections: Section[] = [];
@@ -203,13 +229,26 @@ export default function BlogReaderClient({ post }: { post: BlogPost }) {
                     </h2>
                   </div>
 
-                  {/* Content paragraphs */}
+                  {/* Content paragraphs and code blocks */}
                   <div className="space-y-4 pl-[18px]">
-                    {section.content.split('\n\n').map((paragraph, pi) => (
-                      <p key={pi} className="text-on-surface-variant text-[0.88rem] sm:text-[0.92rem] leading-[1.8] font-medium">
-                        {paragraph}
-                      </p>
-                    ))}
+                    {splitChunks(section.content).map((chunk, pi) =>
+                      chunk.kind === 'code' ? (
+                        <div key={pi}>
+                          {chunk.label && (
+                            <div className="mb-1.5 text-[0.6rem] font-bold uppercase tracking-[0.12em] text-on-surface-muted">
+                              {chunk.label}
+                            </div>
+                          )}
+                          <pre className="overflow-x-auto rounded-lg bg-[#10131c] p-4 font-mono text-[0.7rem] leading-[1.6] text-[#dfe4f0] sm:text-[0.78rem]">
+                            <code>{chunk.body}</code>
+                          </pre>
+                        </div>
+                      ) : (
+                        <p key={pi} className="text-on-surface-variant text-[0.88rem] sm:text-[0.92rem] leading-[1.8] font-medium">
+                          {chunk.body}
+                        </p>
+                      )
+                    )}
                   </div>
                 </motion.div>
               ))}

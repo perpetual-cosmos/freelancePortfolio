@@ -2,22 +2,22 @@ import { Metadata } from 'next';
 import HomeClient from './HomeClient';
 
 export const metadata: Metadata = {
-  title: 'TheUniPick | Freelance Full-Stack Developer & Technical SEO Specialist  Tarun Singh',
-  description: 'Hire Tarun Singh & TheUniPick Studio for Next.js, Shopify e-commerce, AI automations (n8n), and Technical SEO. 50+ live products shipped. Get a free website audit today.',
+  title: { absolute: 'TheUniPick Studio | Custom Software, MVPs & AI Products for Startups' },
+  description: 'TheUniPick Studio, founded by Tarun Singh, builds custom software, startup MVPs, SaaS platforms, mobile apps and AI automation for businesses in India and worldwide. Full-stack engineering in Next.js, React and Node.js.',
   alternates: {
-    canonical: 'https://theunipick.com',
+    canonical: 'https://www.theunipick.com',
   },
   openGraph: {
-    title: 'TheUniPick | Freelance Full-Stack Developer & Technical SEO Specialist',
-    description: 'Hire Tarun Singh & TheUniPick Studio for Next.js, Shopify, AI automations, and Technical SEO. High-converting, performant web applications.',
-    url: 'https://theunipick.com',
+    title: 'TheUniPick Studio | Custom Software, MVPs & AI for Startups',
+    description: 'Custom software, startup MVPs, SaaS, mobile apps and AI automation by Tarun Singh & TheUniPick Studio. India & worldwide.',
+    url: 'https://www.theunipick.com',
     siteName: 'TheUniPick',
     images: [
       {
-        url: 'https://theunipick.com/theunipicklogo.png',
+        url: 'https://www.theunipick.com/theunipicklogo.png',
         width: 1200,
         height: 630,
-        alt: 'TheUniPick  Full-Stack Web Development & SEO Studio',
+        alt: 'TheUniPick Studio Custom Software & AI Development',
       },
     ],
     locale: 'en_US',
@@ -25,10 +25,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'TheUniPick | Freelance Full-Stack Developer & Technical SEO Specialist',
-    description: 'Hire Tarun Singh & TheUniPick Studio for Next.js, Shopify, AI automations, and Technical SEO.',
+    title: 'TheUniPick Studio | Custom Software, MVPs & AI for Startups',
+    description: 'Custom software, MVPs, SaaS, mobile apps and AI automation by Tarun Singh & TheUniPick Studio.',
     creator: '@perpetual_cosmos',
-    images: ['https://theunipick.com/theunipicklogo.png'],
+    images: ['https://www.theunipick.com/theunipicklogo.png'],
   },
 };
 

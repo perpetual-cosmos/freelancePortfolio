@@ -230,6 +230,292 @@ What is your current Google PageSpeed score? Be honest in the comments! If you f
     date: 'March 28, 2026',
     readTime: '15 min read',
     color: '#14b8a6'
+  },
+  {
+    id: 7,
+    slug: 'row-filter-is-not-the-field-filter',
+    title: 'The Row Filter Is Not the Field Filter',
+    topic: 'Three Postgres access-control bugs that pass code review, each shown failing and then fixed',
+    primaryKeyword: 'postgres row level security column grants',
+    relatedKeywords: ['column level grants PostgreSQL', 'row level security column access', 'Supabase anon role exposure', 'has_column_privilege audit query', 'PostgREST column permissions'],
+    hook: "Three access-control bugs that pass code review, pass QA, and hand the wrong columns to the wrong people. All three are mistakes I have made. Here is each one failing on a live Postgres, and the two words that fix it.",
+    fullScript: `[THE SETUP]
+
+Take the stack a lot of small teams now reach for: Postgres, an auto-generated REST or GraphQL layer on top of it, and the browser talking to that layer directly with a publishable key. Supabase, PostgREST, Hasura, the shape is the same. There is no middle tier writing SELECT statements, so the database itself is the only thing deciding who sees what.
+
+Row level security is how you tell it. You write a policy per table, you test it, the policies are correct. Mine were correct. That is exactly why these three bugs survive: the reviewer reads the policies, the policies are right, and the reviewer approves.
+
+The hole is that a row policy answers one question only, which rows. It never answers the second question, which columns of those rows. That one is answered by GRANT, somewhere else in the file, usually written in a hurry on day one and never looked at again.
+
+The example below is a two-role support desk: agents see their own tickets, managers see the internal notes. Two tables, one audit log, four policies, and all four policies are correct. The schema and the two people in it are invented for this article. No client system appears anywhere in it. Every block of output below is real, from a script run on PostgreSQL 16.15.
+
+[FINDING ONE]
+
+Granting the table grants every column. This is the line almost every quickstart tells you to write, and it is the line that does the damage.
+
+~~~the grant
+-- row policies are correct: an agent sees only tickets assigned to them
+create policy member_sees_assigned_tickets on app.tickets
+  for select to app_member using (assignee_id = app.current_uid());
+
+-- and then, forty lines earlier in the file:
+grant select on app.tickets to app_member;
+~~~
+
+The UI never renders internal_notes to an agent. The React component does not have it in the query. The designer never drew it. And yet:
+
+~~~Ana, a support agent: leaked
+set role app_member;
+set app.uid = '1111...1111';
+select id, title, internal_notes from app.tickets;
+
+ id |           title           |                        internal_notes
+----+---------------------------+---------------------------------------------------------------
+  1 | Card declined at checkout | Customer is on the final warning list. Do not offer a refund.
+(1 row)
+~~~
+
+One row, correctly filtered. Every column of it. Anyone who can open the network tab, or curl the endpoint with the key that shipped in the bundle, can ask for that column by name.
+
+Postgres has had column-level grants since 8.4. Almost nobody uses them.
+
+~~~the fix: grant columns, not tables
+revoke select on app.tickets from app_member;
+grant select (id, title, customer_name, assignee_id)
+  on app.tickets to app_member;   -- internal_notes is not on the list
+~~~
+
+~~~the same query, after: refused
+select id, title, internal_notes from app.tickets;
+ERROR:  permission denied for table tickets
+
+-- and the query the app actually makes still works:
+select id, title, customer_name from app.tickets;
+
+ id |           title           |  customer_name
+----+---------------------------+------------------
+  1 | Card declined at checkout | Northwind Retail
+(1 row)
+~~~
+
+Note the shape of the failure. It is not a filtered result with the column blanked out, which an attacker can probe around. It is a refusal at the database, before a row is read. There is nothing to probe.
+
+The one wart: the error says permission denied for table tickets even though the table is fine and one column is not. Postgres reports a column privilege failure against the relation, and on older versions the same message said relation rather than table. If your client code shows raw database errors to users, that message will confuse somebody, so map it.
+
+[FINDING TWO]
+
+The publishable key is a published credential. Every one of these stacks has an anonymous role behind the key that ships inside the JavaScript bundle. Not a secret. A username.
+
+Somewhere in month two, a sign-up screen needs to list who is already on the team. One line gets added so the screen works. It works. It ships.
+
+~~~the line
+grant select on app.profiles to app_anon;
+create policy anon_sees_team on app.profiles
+  for select to app_anon using (true);
+~~~
+
+The policy says, correctly, that the team list is public. It says nothing about which parts of a person are public, because that is not a question row policies answer.
+
+~~~anybody at all, no account needed: leaked
+set role app_anon;
+select full_name, phone, bank_sort from app.profiles;
+
+ full_name  |      phone      | bank_sort
+------------+-----------------+-----------
+ Ana Mehta  | +44 7700 900111 | 60-83-71
+ Ben Okafor | +1 202 555 0145 | 21-04-99
+(2 rows)
+~~~
+
+Personal phone numbers and payroll fields, readable by anyone who views source. In the UK and the EU that is likely to be a notifiable personal data breach rather than a bug ticket: UK GDPR and EU GDPR Article 33 give you 72 hours from becoming aware to tell the regulator, unless the breach is unlikely to risk people's rights. I am an engineer and not your lawyer, but the point stands that this is not a defect you quietly patch on Monday.
+
+~~~the fix: give anon exactly the three columns the screen draws
+revoke select on app.profiles from app_anon;
+grant select (id, full_name, job_title) on app.profiles to app_anon;
+~~~
+
+~~~after: refused
+select full_name, phone, bank_sort from app.profiles;
+ERROR:  permission denied for table profiles
+
+-- the sign-up screen is unaffected:
+select full_name, job_title from app.profiles;
+
+ full_name  |    job_title
+------------+-----------------
+ Ana Mehta  | Support agent
+ Ben Okafor | Support manager
+(2 rows)
+~~~
+
+Worth saying plainly, because it is the part people argue with: putting those columns in a different table does not fix this on its own. It moves the grant. The thing that fixes it is naming the columns the role is allowed to read, and the useful habit is to write the grant list first, from the screen's actual needs, and let the schema follow.
+
+[FINDING THREE]
+
+The audit log keeps what the live row hides. This is the one I like, because the feature causing it is a good feature. Any serious operations tool records who changed what. Old value, new value, timestamp, done.
+
+Then somebody hides a field from a role, and forgets that every value that field ever held is sitting in a second table with its own, more generous, policy.
+
+~~~the history policy, which is also correct
+create policy member_sees_history_of_visible_tickets on app.ticket_history
+  for select to app_member using (
+    exists (select 1 from app.tickets t
+            where t.id = ticket_history.ticket_id
+              and t.assignee_id = app.current_uid())
+  );
+grant select on app.ticket_history to app_member;
+~~~
+
+~~~Ana, who cannot see internal_notes on the ticket: leaked
+select field, new_value from app.ticket_history where ticket_id = 1;
+
+     field      |                           new_value
+----------------+---------------------------------------------------------------
+ internal_notes | Customer is on the final warning list. Do not offer a refund.
+ title          | Card declined at checkout
+(2 rows)
+~~~
+
+The field is hidden on the record and legible in its history. If you have ever shipped a change-history panel next to a role-based permission model, go and check this one today. It is the most commonly missed of the three because the history table is usually written by whoever was doing compliance, months after the permission model was written by whoever was doing the schema.
+
+The cheap fix is to grant the fact of the change without the values.
+
+~~~the activity feed does not need the values
+revoke select on app.ticket_history from app_member;
+grant select (id, ticket_id, field, changed_at)
+  on app.ticket_history to app_member;
+~~~
+
+~~~after: refused
+select field, new_value from app.ticket_history where ticket_id = 1;
+ERROR:  permission denied for table ticket_history
+
+-- "Ana changed internal_notes at 02:16" still renders:
+select field, changed_at from app.ticket_history where ticket_id = 1;
+
+     field      |            changed_at
+----------------+----------------------------------
+ internal_notes | 2026-12-19 02:16:54.827917+05:30
+ title          | 2026-12-19 02:16:54.827917+05:30
+(2 rows)
+~~~
+
+Be honest with the client about what this costs them. Agents lose what did the title used to be, which is a real feature they were using. If they need per-field history values, the honest answer is a security definer function that checks the field name against the caller's role and returns the value only when it is allowed, which is more code and more tests. Take the cheap fix now and the expensive one when somebody actually asks. Do not pretend the cheap one is free.
+
+[THE AUDIT QUERY]
+
+The reason all three survive review is that nobody can see the permission model. It is spread over a hundred migration files. So print it, from the catalogue, every build.
+
+The right query asks about access, not about grants. has_column_privilege answers the real question, and per the PostgreSQL documentation it succeeds either if the privilege is held for the whole table, or if there is a column-level grant, which closes the table-level gap too.
+
+~~~run this as superuser, or as the role you are auditing
+select
+  r.rolname  as grantee,
+  c.relname  as table_name,
+  string_agg(a.attname, ', ' order by a.attnum) as readable_columns
+from pg_class c
+join pg_namespace n on n.oid = c.relnamespace
+join pg_attribute a on a.attrelid = c.oid
+                   and a.attnum > 0 and not a.attisdropped
+cross join pg_roles r
+where n.nspname = 'app'
+  and c.relkind in ('r','p','v','m')
+  and r.rolname in ('app_anon','app_member')
+  and has_column_privilege(r.oid, c.oid, a.attnum, 'SELECT')
+group by r.rolname, c.relname
+order by r.rolname, c.relname;
+~~~
+
+~~~what it prints after the three fixes
+  grantee   |   table_name   |                 readable_columns
+------------+----------------+---------------------------------------------------
+ app_anon   | profiles       | id, full_name, job_title
+ app_member | profiles       | id, full_name, email, phone, bank_sort, job_title
+ app_member | ticket_history | id, ticket_id, field, changed_at
+ app_member | tickets        | id, title, customer_name, assignee_id
+(4 rows)
+~~~
+
+Four lines. A reviewer can hold four lines in their head. Snapshot that output into the repository and fail the build when it changes without someone having edited the snapshot in the same commit. Now a new column arriving in a sensitive table is a diff in a pull request instead of a discovery eighteen months later.
+
+The app_member row for profiles still shows the payroll column, and that is correct here: the row policy restricts that role to its own profile, so it is a person reading their own payroll details. Column grants and row policies are two different locks and you need both.
+
+Two things to know before you trust the query. It must run as a superuser or as the audited role, because pg_roles and the privilege functions are themselves permission-bound. And it answers for SELECT only; repeat it for INSERT, UPDATE and REFERENCES, which take column lists too.
+
+[CORRECTION]
+
+Correction, 20 December 2026. The first version of this article used a different query here, built on information_schema.column_privileges, and called it the whole read surface. That was wrong, and wrong in the direction that does damage: it lists grants, and a grant list is not effective access. A reader who put it in CI would have an audit that returns a clean four lines while a role reads a column it was never granted.
+
+Three ways access arrives without showing up under a role's name: a grant to PUBLIC, which every role has and no role is listed as grantee for; a grant to a group role that the role is a member of, where the privilege is inherited but recorded against the group; and a grant made at the table level rather than the column level, which confers every column without naming one.
+
+Here is that failure in this article's own schema. Start from the fixed state above, then add two migrations of a kind every codebase accumulates.
+
+~~~two ordinary migrations, months apart
+-- six months later: "the contact sheet needs the phone number"
+grant select (phone) on app.profiles to public;
+
+-- nine months later, different developer, reasonable on its own
+create role app_support_readers;
+grant select (internal_notes) on app.tickets to app_support_readers;
+grant app_support_readers to app_anon;
+~~~
+
+The old grant-listing query prints exactly the same clean four lines as before. Nothing to review, nothing to diff, build passes. Now ask the database what those roles can actually read, in the same second:
+
+~~~effective access, same database: two extra columns
+  grantee   |   table_name   |                 readable_columns
+------------+----------------+---------------------------------------------------
+ app_anon   | profiles       | id, full_name, phone, job_title
+ app_anon   | tickets        | internal_notes
+ app_member | profiles       | id, full_name, email, phone, bank_sort, job_title
+ app_member | ticket_history | id, ticket_id, field, changed_at
+ app_member | tickets        | id, title, customer_name, assignee_id
+(5 rows)
+
+-- and anon, the role behind the key in the bundle, proves it:
+set role app_anon;
+select full_name, phone from app.profiles;
+
+ full_name  |      phone
+------------+-----------------
+ Ana Mehta  | +44 7700 900111
+ Ben Okafor | +1 202 555 0145
+(2 rows)
+~~~
+
+The internal_notes line is worth sitting with, because it is the two-locks argument arriving from the other direction. Anon now holds the column privilege, and selecting it returns zero rows rather than a permission error: the privilege check passed and row level security turned it away, because anon has no policy on app.tickets. One policy, added by someone who checks the grant list and sees four clean lines, turns that into a leak.
+
+Corrections to this article are made in place with a dated note. Nothing is quietly rewritten.
+
+[WHAT THIS DOES NOT FIX]
+
+The service role. Your server-side key bypasses all of this by design. Every one of these bugs can be reintroduced by one endpoint that uses it carelessly. Column grants protect the path through the public key, which is the path that is exposed.
+
+Writes. This whole article is about SELECT. INSERT and UPDATE take column lists too, and an update policy that lets a role write a column it cannot read is its own kind of fun.
+
+Inference. Narrowing columns does not stop someone learning things from what they can still see. Ordering, counts and timestamps all talk.
+
+Anything above the database. If your application layer joins two permitted queries into a result the user should not have, Postgres cannot help. It only knows what it was asked.
+
+And the limitation of the demonstration itself: this is a clean two-role schema built to make a point. A real system has fifteen roles, a dozen tables where the sensitive column is obvious only to someone who knows the business, and a migration history where the grants were written by four different people. The audit query is the part that survives contact with that. The three findings are just what it usually turns up first.
+
+[RUN IT YOURSELF]
+
+The script that produced every block of output above creates the schema, writes the deliberately wrong grants, shows the leaks, applies the fixes and prints the report. It drops and recreates the schema app and the roles app_anon and app_member, so do not point it at anything you care about.
+
+It needs a local PostgreSQL and a connection that can create roles, which means superuser or CREATEROLE. On a managed Postgres where you only own the database, create the two roles by hand first and delete the role statements at the top. A throwaway container is easier:
+
+~~~a database you can safely destroy
+docker run --rm -e POSTGRES_PASSWORD=x -p 5432:5432 postgres:16
+~~~
+
+Ask for the script at tarun@theunipick.com and it will be sent back the same day, along with the correction script and both full transcripts.`,
+    description: "Three Postgres access-control bugs that pass code review: a table-level grant that exposes every column, a public anon role reading personal data, and an audit log that keeps what the live row hides. Each shown failing and fixed, with real psql output and an audit query for CI.",
+    tags: ['PostgreSQL', 'Row Level Security', 'Column Level Grants', 'Database Security', 'Supabase', 'Access Control', 'Engineering Teardown'],
+    category: 'ENGINEERING',
+    date: 'December 19, 2026',
+    readTime: '12 min read',
+    color: '#6300e2'
   }
 ];
 

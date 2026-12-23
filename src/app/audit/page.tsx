@@ -5,13 +5,14 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: 'Free Website & SEO Audit | TheUnipick',
+  title: 'Free Website & SEO Audit | TheUniPick',
   description: 'Get a free 20-point technical, SEO, and conversion audit for your website. Delivered in 48 hours.',
+  robots: { index: false, follow: true },
 };
 
 const auditPoints = [
   { icon: <Search size={18} />, title: 'Technical SEO Scan', desc: 'Meta tags, indexability, sitemaps, canonicals, robots.txt' },
-  { icon: <Zap size={18} />, title: 'Core Web Vitals Report', desc: 'LCP, CLS, FID scores with specific improvement actions' },
+  { icon: <Zap size={18} />, title: 'Core Web Vitals Report', desc: 'LCP, CLS, INP scores with specific improvement actions' },
   { icon: <BarChart3 size={18} />, title: 'Keyword Gap Analysis', desc: 'What you should be ranking for but aren\'t' },
   { icon: <MousePointerClick size={18} />, title: 'Conversion Rate Audit', desc: 'CTA placement, friction points, and quick-win fixes' },
 ];

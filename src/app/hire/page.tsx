@@ -2,35 +2,35 @@ import { Metadata } from 'next';
 import HireClient from './HireClient';
 
 export const metadata: Metadata = {
-  title: 'Hire Freelance Full-Stack Developer & SEO Specialist India | Tarun Singh',
-  description: 'Hire Tarun Singh for Next.js web application development, custom Shopify Liquid e-commerce, n8n AI workflow automations, and Technical SEO. 50+ live products shipped.',
+  title: { absolute: 'Hire TheUniPick Studio — Custom Software, MVP & AI Development | Tarun Singh' },
+  description: 'Hire TheUniPick Studio for custom software, startup MVPs, SaaS platforms, mobile apps, AI automation and web development. Direct engineering leadership by founder Tarun Singh. India & worldwide.',
   keywords: [
-    'hire freelance full stack developer India',
+    'hire custom software development company',
+    'hire MVP development team India',
     'hire Next.js developer',
-    'Shopify developer freelancer India',
-    'AI automation consultant',
-    'n8n developer India',
-    'technical SEO expert India',
-    'Tarun Singh developer',
-    'TheUniPick',
+    'SaaS development company',
+    'mobile app development',
+    'AI automation development',
+    'hire software studio India',
+    'TheUniPick Studio',
   ],
   alternates: {
-    canonical: 'https://theunipick.com/hire',
+    canonical: 'https://www.theunipick.com/hire',
   },
   openGraph: {
-    title: 'Hire Freelance Full-Stack Developer & SEO Specialist India | Tarun Singh',
-    description: 'Direct 1-on-1 engineering leadership for Next.js, Shopify, AI automations, and Technical SEO. Book a scoping call.',
-    url: 'https://theunipick.com/hire',
+    title: 'Hire TheUniPick Studio — Custom Software, MVP & AI | Tarun Singh',
+    description: 'Direct engineering leadership for custom software, MVPs, SaaS, mobile apps and AI automation. Book a scoping call.',
+    url: 'https://www.theunipick.com/hire',
     siteName: 'TheUniPick',
-    images: [{ url: 'https://theunipick.com/TarunSingh.png', width: 1200, height: 630, alt: 'Hire Tarun Singh' }],
+    images: [{ url: 'https://www.theunipick.com/TarunSingh.png', width: 1200, height: 630, alt: 'Hire Tarun Singh' }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hire Freelance Full-Stack Developer & SEO Specialist India',
-    description: 'Hire Tarun Singh for Next.js, Shopify, AI automations, and SEO.',
+    title: 'Hire TheUniPick Studio — Custom Software, MVP & AI',
+    description: 'Hire Tarun Singh & TheUniPick Studio for custom software, MVPs, SaaS, mobile apps and AI.',
     creator: '@perpetual_cosmos',
-    images: ['https://theunipick.com/TarunSingh.png'],
+    images: ['https://www.theunipick.com/TarunSingh.png'],
   },
 };
 
@@ -39,30 +39,30 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Service',
-      '@id': 'https://theunipick.com/hire#service',
-      'name': 'Freelance Full-Stack Web Development & Technical SEO Services',
-      'description': 'End-to-end full-stack web development, Shopify custom theme builds, AI workflow automations, and SEO optimizations by Tarun Singh.',
+      '@id': 'https://www.theunipick.com/hire#service',
+      'name': 'Custom Software, MVP, SaaS, Mobile App & AI Development Services',
+      'description': 'Custom software, startup MVPs, SaaS platforms, mobile apps, AI automation, web and Shopify development by Tarun Singh & TheUniPick Studio.',
       'provider': {
-        '@id': 'https://theunipick.com/#person',
+        '@id': 'https://www.theunipick.com/#person',
       },
       'areaServed': 'Global',
       'serviceType': 'Software Development & SEO',
     },
     {
       '@type': 'BreadcrumbList',
-      '@id': 'https://theunipick.com/hire#breadcrumb',
+      '@id': 'https://www.theunipick.com/hire#breadcrumb',
       'itemListElement': [
         {
           '@type': 'ListItem',
           'position': 1,
           'name': 'Home',
-          'item': 'https://theunipick.com',
+          'item': 'https://www.theunipick.com',
         },
         {
           '@type': 'ListItem',
           'position': 2,
           'name': 'Hire',
-          'item': 'https://theunipick.com/hire',
+          'item': 'https://www.theunipick.com/hire',
         },
       ],
     },

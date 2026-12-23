@@ -3,17 +3,17 @@ import BlogClient from './BlogClient';
 import { getAllBlogs } from '@/data/blogs';
 
 export const metadata: Metadata = {
-  title: 'Full-Stack Web Development, SEO & AI Automation Articles | Blog',
+  title: { absolute: 'Blog — Software, Web, AI & SEO Guides | TheUniPick' },
   description: 'In-depth guides on Next.js performance, Shopify e-commerce costs, n8n AI workflow automations, and Technical SEO by Tarun Singh & TheUniPick.',
   alternates: {
-    canonical: 'https://theunipick.com/blog',
+    canonical: 'https://www.theunipick.com/blog',
   },
   openGraph: {
     title: 'Full-Stack Web Development, SEO & AI Automation Articles | Blog',
     description: 'Practical guides on web development, Shopify pricing, AI automations, and Core Web Vitals optimization.',
-    url: 'https://theunipick.com/blog',
+    url: 'https://www.theunipick.com/blog',
     siteName: 'TheUniPick',
-    images: [{ url: 'https://theunipick.com/theunipicklogo.png', width: 1200, height: 630, alt: 'TheUniPick Blog' }],
+    images: [{ url: 'https://www.theunipick.com/theunipicklogo.png', width: 1200, height: 630, alt: 'TheUniPick Blog' }],
     type: 'website',
   },
   twitter: {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: 'Full-Stack Web Development, SEO & AI Automation Articles',
     description: 'Technical and business guides by Tarun Singh.',
     creator: '@perpetual_cosmos',
-    images: ['https://theunipick.com/theunipicklogo.png'],
+    images: ['https://www.theunipick.com/theunipicklogo.png'],
   },
 };
 
@@ -32,14 +32,14 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Blog',
-      '@id': 'https://theunipick.com/blog#blog',
-      'url': 'https://theunipick.com/blog',
+      '@id': 'https://www.theunipick.com/blog#blog',
+      'url': 'https://www.theunipick.com/blog',
       'name': 'TheUniPick Engineering & Strategy Blog',
       'description': 'Technical SEO, Next.js optimization, Shopify e-commerce, and AI automation guides.',
       'blogPost': blogs.map((b) => ({
         '@type': 'BlogPosting',
         'headline': b.title,
-        'url': `https://theunipick.com/blog/${b.slug}`,
+        'url': `https://www.theunipick.com/blog/${b.slug}`,
         'datePublished': b.date,
         'author': {
           '@type': 'Person',
@@ -49,19 +49,19 @@ const jsonLd = {
     },
     {
       '@type': 'BreadcrumbList',
-      '@id': 'https://theunipick.com/blog#breadcrumb',
+      '@id': 'https://www.theunipick.com/blog#breadcrumb',
       'itemListElement': [
         {
           '@type': 'ListItem',
           'position': 1,
           'name': 'Home',
-          'item': 'https://theunipick.com',
+          'item': 'https://www.theunipick.com',
         },
         {
           '@type': 'ListItem',
           'position': 2,
           'name': 'Blog',
-          'item': 'https://theunipick.com/blog',
+          'item': 'https://www.theunipick.com/blog',
         },
       ],
     },

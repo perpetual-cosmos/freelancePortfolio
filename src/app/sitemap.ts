@@ -22,6 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      url: `${baseUrl}/for-agencies`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/services`,
       lastModified: currentDate,
       changeFrequency: 'weekly',
@@ -96,7 +102,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Industry routes
-  const industrySlugs = ['ecommerce', 'saas', 'healthcare', 'real-estate', 'edtech', 'local-business'];
+  const industrySlugs = ['ecommerce', 'saas', 'local-businesses'];
   const industryRoutes: MetadataRoute.Sitemap = industrySlugs.map((slug) => ({
     url: `${baseUrl}/industries/${slug}`,
     lastModified: currentDate,

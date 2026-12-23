@@ -2,25 +2,25 @@ import { Metadata } from 'next';
 import ContactClient from './ContactClient';
 
 export const metadata: Metadata = {
-  title: 'Contact Tarun Singh | Freelance Web Developer & SEO Specialist',
-  description: 'Book a project scoping call or request a free website audit with Tarun Singh & TheUniPick Studio. Direct engineering access for web development, Shopify, and SEO.',
+  title: { absolute: 'Contact TheUniPick Studio — Start Your Project | Tarun Singh' },
+  description: 'Start a custom software, MVP, SaaS, mobile app or AI project with TheUniPick Studio. Book a scoping call with founder Tarun Singh. India & worldwide.',
   alternates: {
-    canonical: 'https://theunipick.com/contact',
+    canonical: 'https://www.theunipick.com/contact',
   },
   openGraph: {
-    title: 'Contact Tarun Singh | Freelance Web Developer & SEO Specialist',
-    description: 'Book a technical scoping call or request a free website audit with Tarun Singh.',
-    url: 'https://theunipick.com/contact',
+    title: 'Contact TheUniPick Studio — Start Your Project | Tarun Singh',
+    description: 'Book a scoping call with Tarun Singh to start your software, MVP or AI project.',
+    url: 'https://www.theunipick.com/contact',
     siteName: 'TheUniPick',
-    images: [{ url: 'https://theunipick.com/theunipicklogo.png', width: 1200, height: 630, alt: 'Contact TheUniPick' }],
+    images: [{ url: 'https://www.theunipick.com/theunipicklogo.png', width: 1200, height: 630, alt: 'Contact TheUniPick' }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact Tarun Singh | Freelance Web Developer & SEO Specialist',
-    description: 'Get in touch with Tarun Singh for web development and SEO projects.',
+    title: 'Contact TheUniPick Studio — Start Your Project | Tarun Singh',
+    description: 'Get in touch with Tarun Singh to start a software, MVP, SaaS or AI project.',
     creator: '@perpetual_cosmos',
-    images: ['https://theunipick.com/theunipicklogo.png'],
+    images: ['https://www.theunipick.com/theunipicklogo.png'],
   },
 };
 
@@ -29,29 +29,29 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'ContactPage',
-      '@id': 'https://theunipick.com/contact#webpage',
-      'url': 'https://theunipick.com/contact',
+      '@id': 'https://www.theunipick.com/contact#webpage',
+      'url': 'https://www.theunipick.com/contact',
       'name': 'Contact Tarun Singh & TheUniPick Studio',
       'description': 'Technical consultation, project scoping, and free website audit requests.',
       'mainEntity': {
-        '@id': 'https://theunipick.com/#organization',
+        '@id': 'https://www.theunipick.com/#organization',
       },
     },
     {
       '@type': 'BreadcrumbList',
-      '@id': 'https://theunipick.com/contact#breadcrumb',
+      '@id': 'https://www.theunipick.com/contact#breadcrumb',
       'itemListElement': [
         {
           '@type': 'ListItem',
           'position': 1,
           'name': 'Home',
-          'item': 'https://theunipick.com',
+          'item': 'https://www.theunipick.com',
         },
         {
           '@type': 'ListItem',
           'position': 2,
           'name': 'Contact',
-          'item': 'https://theunipick.com/contact',
+          'item': 'https://www.theunipick.com/contact',
         },
       ],
     },

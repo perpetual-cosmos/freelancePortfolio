@@ -2,25 +2,25 @@ import { Metadata } from 'next';
 import AboutClient from './AboutClient';
 
 export const metadata: Metadata = {
-  title: 'About Tarun Singh | Freelance Full-Stack Engineer & SEO Specialist',
-  description: 'Learn about Tarun Singh, Principal Full-Stack Engineer and founder of TheUniPick. Specializing in Next.js, Shopify, AI automations, and technical SEO for startups.',
+  title: { absolute: 'About Tarun Singh — Founder & Lead Engineer, TheUniPick Studio' },
+  description: 'Tarun Singh is the founder and lead engineer of TheUniPick Studio, building custom software, startup MVPs, SaaS platforms, mobile apps and AI automation for clients in India and worldwide.',
   alternates: {
-    canonical: 'https://theunipick.com/about',
+    canonical: 'https://www.theunipick.com/about',
   },
   openGraph: {
-    title: 'About Tarun Singh | Freelance Full-Stack Engineer & SEO Specialist',
-    description: 'Principal Full-Stack Engineer Tarun Singh and studio at TheUniPick. Building fast, scalable, and converting web platforms.',
-    url: 'https://theunipick.com/about',
+    title: 'About Tarun Singh — Founder, TheUniPick Studio',
+    description: 'Founder and lead engineer Tarun Singh. Building custom software, MVPs, SaaS, mobile apps and AI automation at TheUniPick Studio.',
+    url: 'https://www.theunipick.com/about',
     siteName: 'TheUniPick',
-    images: [{ url: 'https://theunipick.com/TarunSingh.png', width: 1200, height: 630, alt: 'Tarun Singh  Full-Stack Engineer' }],
+    images: [{ url: 'https://www.theunipick.com/TarunSingh.png', width: 1200, height: 630, alt: 'Tarun Singh  Full-Stack Engineer' }],
     type: 'profile',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Tarun Singh | Freelance Full-Stack Engineer & SEO Specialist',
-    description: 'Principal Full-Stack Engineer Tarun Singh & studio at TheUniPick.',
+    title: 'About Tarun Singh — Founder, TheUniPick Studio',
+    description: 'Founder and lead engineer at TheUniPick Studio: custom software, MVPs, AI and more.',
     creator: '@perpetual_cosmos',
-    images: ['https://theunipick.com/TarunSingh.png'],
+    images: ['https://www.theunipick.com/TarunSingh.png'],
   },
 };
 
@@ -29,29 +29,29 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'AboutPage',
-      '@id': 'https://theunipick.com/about#webpage',
-      'url': 'https://theunipick.com/about',
+      '@id': 'https://www.theunipick.com/about#webpage',
+      'url': 'https://www.theunipick.com/about',
       'name': 'About Tarun Singh & TheUniPick Studio',
       'description': 'Background, mission, and full-stack engineering approach of Tarun Singh.',
       'mainEntity': {
-        '@id': 'https://theunipick.com/#person',
+        '@id': 'https://www.theunipick.com/#person',
       },
     },
     {
       '@type': 'BreadcrumbList',
-      '@id': 'https://theunipick.com/about#breadcrumb',
+      '@id': 'https://www.theunipick.com/about#breadcrumb',
       'itemListElement': [
         {
           '@type': 'ListItem',
           'position': 1,
           'name': 'Home',
-          'item': 'https://theunipick.com',
+          'item': 'https://www.theunipick.com',
         },
         {
           '@type': 'ListItem',
           'position': 2,
           'name': 'About',
-          'item': 'https://theunipick.com/about',
+          'item': 'https://www.theunipick.com/about',
         },
       ],
     },

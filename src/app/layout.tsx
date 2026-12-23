@@ -17,19 +17,19 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://theunipick.com'),
+  metadataBase: new URL('https://www.theunipick.com'),
   title: {
-    default: "TheUniPick | Freelance Full-Stack Developer & SEO Specialist Tarun Singh",
+    default: "TheUniPick Studio | Custom Software, MVPs & AI Products for Startups",
     template: "%s | TheUniPick"
   },
-  description: "Principal full-stack engineer Tarun Singh & studio at TheUniPick. Specializing in Next.js, Shopify, AI automations (n8n), and Technical SEO. 50+ live products shipped. Request a free audit.",
+  description: "TheUniPick Studio, founded by Tarun Singh, builds custom software, startup MVPs, SaaS platforms, mobile apps and AI automation for businesses in India and worldwide. Full-stack engineering with Next.js, React and Node.js.",
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: "TheUniPick | Freelance Full-Stack Developer & SEO Specialist",
-    description: "Principal full-stack engineer Tarun Singh & studio at TheUniPick. Specializing in Next.js, Shopify, AI automations, and Technical SEO.",
-    url: 'https://theunipick.com',
+    title: "TheUniPick Studio | Custom Software, MVPs & AI for Startups",
+    description: "Custom software, startup MVPs, SaaS, mobile apps and AI automation by Tarun Singh & TheUniPick Studio. India & worldwide.",
+    url: 'https://www.theunipick.com',
     siteName: 'TheUniPick',
     images: [
       {
@@ -44,8 +44,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "TheUniPick | Freelance Full-Stack Developer & SEO Specialist",
-    description: "Principal full-stack engineer Tarun Singh & studio at TheUniPick. Next.js, Shopify, AI automations, and SEO.",
+    title: "TheUniPick Studio | Custom Software, MVPs & AI for Startups",
+    description: "Custom software, MVPs, SaaS, mobile apps and AI automation by Tarun Singh & TheUniPick Studio.",
     creator: '@perpetual_cosmos',
     images: ['/theunipicklogo.png'],
   },
@@ -73,24 +73,24 @@ export const metadata: Metadata = {
 const jsonLdGraph = [
   {
     "@type": "WebSite",
-    "@id": "https://theunipick.com/#website",
-    "url": "https://theunipick.com",
+    "@id": "https://www.theunipick.com/#website",
+    "url": "https://www.theunipick.com",
     "name": "TheUniPick",
-    "description": "Full-stack web development, Shopify, AI automation, and SEO services by Tarun Singh.",
+    "description": "Custom software, startup MVPs, SaaS platforms, mobile apps, AI automation and web development by Tarun Singh.",
     "publisher": {
-      "@id": "https://theunipick.com/#person"
+      "@id": "https://www.theunipick.com/#person"
     },
     "inLanguage": "en-US"
   },
   {
     "@type": "Person",
-    "@id": "https://theunipick.com/#person",
+    "@id": "https://www.theunipick.com/#person",
     "name": "Tarun Singh",
-    "jobTitle": "Principal Full-Stack Engineer & Technical SEO Specialist",
+    "jobTitle": "Founder & Lead Software Engineer, TheUniPick Studio",
     "worksFor": {
-      "@id": "https://theunipick.com/#organization"
+      "@id": "https://www.theunipick.com/#organization"
     },
-    "url": "https://theunipick.com",
+    "url": "https://www.theunipick.com",
     "email": "tarun@theunipick.com",
     "telephone": "+91-9451172458",
     "sameAs": [
@@ -110,14 +110,14 @@ const jsonLdGraph = [
   },
   {
     "@type": "LocalBusiness",
-    "@id": "https://theunipick.com/#organization",
+    "@id": "https://www.theunipick.com/#organization",
     "name": "TheUniPick Studio",
-    "url": "https://theunipick.com",
-    "logo": "https://theunipick.com/theunipicklogo.png",
-    "image": "https://theunipick.com/TarunSingh.png",
-    "description": "Full-stack development and SEO studio led by Tarun Singh. Building high-ranking, fast, and converting websites, Shopify stores, and AI automation workflows.",
+    "url": "https://www.theunipick.com",
+    "logo": "https://www.theunipick.com/theunipicklogo.png",
+    "image": "https://www.theunipick.com/TarunSingh.png",
+    "description": "Software studio founded by Tarun Singh, building custom software, startup MVPs, SaaS platforms, mobile apps, AI automation, high-performance websites and Shopify stores for clients in India and worldwide.",
     "founder": {
-      "@id": "https://theunipick.com/#person"
+      "@id": "https://www.theunipick.com/#person"
     },
     "address": {
       "@type": "PostalAddress",
@@ -133,7 +133,7 @@ const jsonLdGraph = [
     "telephone": "+91-9451172458",
     "email": "tarun@theunipick.com",
     "priceRange": "₹₹",
-    "knowsAbout": ["Next.js", "Shopify", "WordPress", "AI Automation", "SEO", "React", "Node.js", "n8n", "Web Development"]
+    "knowsAbout": ["Custom Software Development", "MVP Development", "SaaS Development", "Mobile App Development", "AI Automation", "Next.js", "React", "Node.js", "Shopify", "Web Development", "SEO"]
   }
 ];
 

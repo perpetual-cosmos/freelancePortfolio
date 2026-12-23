@@ -1201,6 +1201,287 @@ export const caseStudies: Record<string, CaseStudy> = {
       metaTitle: "Bima Vivad Case Study | InsurTech Claim Resolution Platform",
       metaDescription: "How TheUniPick built Bima Vivad — an AI insurance claim resolution & legal advocacy SaaS recovering ₹15 Cr+ in repudiated claims with a 94.2% success rate."
     }
+  },
+  "bimapay": {
+    id: "bimapay",
+    title: "Bimapay",
+    client: "Bimavivad Pvt Ltd",
+    industry: "FinTech · Recurring Payments Dashboard",
+    role: "Full-Stack Software Development & Payments Integration",
+    timeline: "Shipped across 4 releases (v1.0.0 to v1.0.4)",
+    overview: "Bimapay is a recurring-billing and e-NACH / UPI AutoPay mandate dashboard delivered as a Windows desktop application plus web console. It lets a finance team create, charge, pause and cancel recurring mandates with proper NPCI-level revocation, backed by Razorpay and Supabase, with an OTP-gated executive analytics layer.",
+    tagline: "A desktop and web dashboard for recurring e-NACH mandates, with real NPCI-level revocation.",
+    heroImage: "/herosectionimage.png",
+    stats: [
+      { label: "Platform", value: "Desktop + Web", trend: "Electron + Vite" },
+      { label: "Payments", value: "Razorpay + NPCI", trend: "e-NACH / UPI AutoPay" },
+      { label: "Releases", value: "v1.0.4", trend: "4 shipped" }
+    ],
+    aboutClient: "Under RBI and NPCI e-mandate rules, cancelling a recurring debit is not as simple as flipping a status in a database. Unless an explicit revocation call reaches the banking switch, the issuing bank keeps debiting the customer. Bimavivad needed a reliable operational tool to manage these mandates end to end.",
+    executiveSummary: "Bimapay gives operators one place to register customer mandates, charge them on demand, and cancel or pause them with true NPCI-level revocation, not just a local flag. Sensitive analytics are protected behind a two-factor OTP gate, and the whole system is delivered as a desktop app with a web console backed by Supabase.",
+    challenge: {
+      description: "Managing recurring card and UPI auto-debit authorizations safely requires NPCI-level revocation, audit trails, and tight access control, which off-the-shelf dashboards do not provide.",
+      painPoints: [
+        "Cancelling a mandate locally does not stop the bank from debiting the customer without an NPCI revocation call",
+        "No single view to register, charge, pause and cancel recurring mandates",
+        "Sensitive transaction analytics needed protection beyond a simple password",
+        "Operators needed clear audit trails for every charge and cancellation"
+      ]
+    },
+    challengesAndSolutions: [
+      { challenge: "A cancelled mandate in the app still allowed the bank to keep debiting the customer", solution: "Implemented true NPCI token revocation via Razorpay, with soft-cancel (retain history) and hard-delete options", businessBenefit: "Mandates stop at the banking switch, not just in the UI, keeping the business compliant" },
+      { challenge: "Sensitive executive analytics were exposed to anyone with dashboard access", solution: "Added an OTP security gate with SMS primary and automatic voice-call fallback, HMAC-signed sessions, and re-lock rules", businessBenefit: "Financial analytics are only seen by verified admins" },
+      { challenge: "Recurring debits and mandate changes were hard to track and reconcile", solution: "Built a searchable transactions ledger, a notification centre, and Razorpay HMAC-verified webhooks keeping statuses live", businessBenefit: "Every charge, failure and cancellation is traceable in real time" }
+    ],
+    keyHighlights: [
+      { title: "NPCI-Level Mandate Revocation", description: "Create, charge, pause, soft-cancel or hard-delete recurring e-NACH / UPI AutoPay mandates with real revocation at the banking switch." },
+      { title: "OTP Security Gate", description: "Executive analytics protected by SMS-primary OTP with automatic voice-call fallback, HMAC-signed sessions and automatic re-lock." },
+      { title: "Charge On-Demand", description: "Trigger instant recurring debits against any active mandate token, synced live with Razorpay and Supabase." },
+      { title: "Registration Links", description: "Generate and share customer e-NACH authorization links supporting e-Mandate, Aadhaar OTP, netbanking and debit card flows." }
+    ],
+    architectureFlow: [
+      { step: "01", title: "Operator Workspace", subtitle: "Electron Desktop + Web", description: "Finance operators work in a desktop app or web console with role-based access.", techTag: "Electron & React" },
+      { step: "02", title: "Payments & Mandates", subtitle: "Razorpay + NPCI", description: "Mandate creation, charge-on-demand and NPCI revocation run through the Razorpay subscriptions and token APIs.", techTag: "Razorpay & NPCI" },
+      { step: "03", title: "Backend & Webhooks", subtitle: "Node + Supabase", description: "An Express backend persists data to Supabase and ingests Razorpay HMAC-verified webhooks for live status.", techTag: "Node.js & Supabase" },
+      { step: "04", title: "OTP Security Layer", subtitle: "SMS + Voice Fallback", description: "Executive analytics sit behind an OTP gate with SMS primary and 2Factor voice fallback.", techTag: "OTP & HMAC" }
+    ],
+    approach: [
+      { phase: "Payments Architecture", description: "Mapped the e-NACH mandate lifecycle and designed NPCI-safe revocation flows.", duration: "Phase 1" },
+      { phase: "Dashboard & Mandate Ops", description: "Built mandate management, charge-on-demand, registration links and the transactions ledger.", duration: "Phase 2" },
+      { phase: "Security & Analytics", description: "Added the OTP security gate, executive analytics and agreement-note features.", duration: "Phase 3" },
+      { phase: "Desktop Packaging & Releases", description: "Packaged the Electron desktop app and shipped four tracked releases.", duration: "Phase 4" }
+    ],
+    outcomes: [
+      "One dashboard to create, charge, pause and cancel recurring mandates with NPCI-level revocation",
+      "Executive analytics protected by a two-factor OTP gate with voice-call fallback",
+      "Live transaction visibility via Razorpay HMAC-verified webhooks",
+      "Delivered as a Windows desktop app plus web console, shipped over four releases"
+    ],
+    clientValueLongTerm: "Bimapay gives the business a compliant, auditable way to run recurring payments, so mandates are revoked properly at the banking level and sensitive financial data stays behind verified access.",
+    faqs: [
+      { question: "Does cancelling a mandate in Bimapay actually stop the bank debit?", answer: "Yes. Bimapay performs a real NPCI-level token revocation through Razorpay, so the issuing bank stops debiting the customer, rather than only changing a status in the app." },
+      { question: "How is the executive analytics data protected?", answer: "Analytics sit behind a two-factor OTP gate. An SMS OTP is sent first, with an automatic voice-call fallback, and sessions are HMAC-signed and re-lock automatically." },
+      { question: "Is Bimapay a web app or a desktop app?", answer: "Both. It ships as a Windows desktop application and a web console, backed by the same Supabase and Razorpay backend." }
+    ],
+    technologies: ["Vite", "React", "Express", "Node.js", "Razorpay", "NPCI API", "Supabase", "Electron"],
+    testimonial: { quote: "", author: "", role: "", image: "", verified: false },
+    gallery: [],
+    seo: {
+      metaTitle: "Bimapay Case Study | e-NACH Mandate & Recurring Payments Dashboard | TheUniPick",
+      metaDescription: "How TheUniPick built Bimapay, a desktop and web e-NACH / UPI AutoPay mandate dashboard with NPCI-level revocation, Razorpay integration and an OTP security gate.",
+      secondaryKeywords: ["e-NACH mandate dashboard", "recurring payments software", "Razorpay NPCI integration", "UPI AutoPay management", "custom fintech dashboard India"]
+    }
+  },
+  "attendance-kiosk": {
+    id: "attendance-kiosk",
+    title: "Attendance Kiosk",
+    client: "Bimavivad Pvt Ltd",
+    industry: "Computer Vision · Attendance & Payroll",
+    role: "Desktop Software & Computer Vision Engineering",
+    timeline: "Delivered (v1.0.8 synchronized suite)",
+    overview: "A standalone touchscreen face-recognition attendance terminal built with Python and PySide6. It replaces PIN and manual registers with face recognition and anti-spoofing, works offline, and syncs to the cloud, feeding the same salary engine as the client's ClaimPilot payroll suite.",
+    tagline: "A face-recognition attendance terminal with anti-spoofing, offline queue and payroll sync.",
+    heroImage: "/herosectionimage.png",
+    stats: [
+      { label: "Platform", value: "Desktop Kiosk", trend: "Python + PySide6" },
+      { label: "Recognition", value: "Face + Liveness", trend: "InsightFace / MediaPipe" },
+      { label: "Mode", value: "Offline-First", trend: "SQLite + Cloud Sync" }
+    ],
+    aboutClient: "PIN-based and manual attendance systems fail because codes are shared and registers are easy to fudge. The client needed a tamper-resistant attendance terminal that also fed directly into payroll.",
+    executiveSummary: "The Attendance Kiosk is a touchscreen terminal that marks attendance by face, with active and passive anti-spoofing so photos and screens cannot fool it. It queues punches offline and syncs to the cloud, and its embedded salary engine stays in step with the client's payroll suite.",
+    challenge: {
+      description: "Attendance needs to be tamper-resistant, work even when the network drops, and flow straight into payroll without manual re-entry.",
+      painPoints: [
+        "PIN and register systems are easily shared or faked",
+        "Attendance data had to survive network outages at the terminal",
+        "Face recognition had to resist spoofing with photos or screens",
+        "Attendance had to feed payroll calculations without manual re-entry"
+      ]
+    },
+    challengesAndSolutions: [
+      { challenge: "Staff shared PINs and manipulated manual registers", solution: "Face-recognition punch-in using InsightFace matching with active challenge and passive anti-spoofing", businessBenefit: "Attendance is tied to the actual person, not a shareable code" },
+      { challenge: "Network outages could lose attendance data", solution: "Offline-first SQLite queue with a thread-safe background sync worker and exponential backoff", businessBenefit: "No punch is lost, even when the terminal is offline" },
+      { challenge: "Attendance and payroll were disconnected", solution: "Embedded a pure-Python salary engine synchronized with the ClaimPilot payroll suite", businessBenefit: "Attendance flows straight into salary, fines and overtime" }
+    ],
+    keyHighlights: [
+      { title: "Face Recognition + Anti-Spoofing", description: "InsightFace matching with blink / head-turn challenges and passive liveness checks to defeat photo and screen spoofing." },
+      { title: "Offline-First Queue", description: "Local SQLite cache with a deterministic offline queue and automatic cloud sync when the network returns." },
+      { title: "Embedded Salary Engine", description: "Late-arrival fines, overtime buffers and progressive incentive slabs, synchronized with the payroll suite." },
+      { title: "Admin Enrolment Studio", description: "On-device enrolment, a presence dashboard with live counts, and diagnostics for camera, model and sync." }
+    ],
+    architectureFlow: [
+      { step: "01", title: "Touchscreen Terminal", subtitle: "PySide6 Kiosk", description: "A full-screen kiosk app runs on the attendance terminal.", techTag: "Python & PySide6" },
+      { step: "02", title: "Vision Pipeline", subtitle: "OpenCV + InsightFace", description: "A threaded camera pipeline performs face matching and liveness checks.", techTag: "OpenCV & InsightFace" },
+      { step: "03", title: "Offline Queue", subtitle: "Local SQLite", description: "Punches are written to a local queue and survive network loss.", techTag: "SQLite" },
+      { step: "04", title: "Cloud Sync & Payroll", subtitle: "Supabase", description: "A background worker syncs punches to the cloud and into the salary engine.", techTag: "Supabase & Salary Engine" }
+    ],
+    approach: [
+      { phase: "Vision & Anti-Spoofing", description: "Selected face-matching and liveness models and designed the anti-spoofing flow.", duration: "Phase 1" },
+      { phase: "Kiosk Application", description: "Built the touchscreen app, enrolment studio and presence dashboard.", duration: "Phase 2" },
+      { phase: "Offline & Sync", description: "Implemented the offline SQLite queue and thread-safe cloud sync.", duration: "Phase 3" },
+      { phase: "Payroll & Installer", description: "Integrated the salary engine and packaged a Windows installer.", duration: "Phase 4" }
+    ],
+    outcomes: [
+      "Tamper-resistant attendance using face recognition with anti-spoofing",
+      "Reliable offline-first capture that never loses a punch",
+      "Attendance feeding directly into salary, fines and overtime",
+      "Deployed as a standalone Windows kiosk with on-device enrolment"
+    ],
+    clientValueLongTerm: "The kiosk removes buddy-punching and manual registers, and because attendance flows straight into payroll, it saves administrative time every month.",
+    faqs: [
+      { question: "Can a photo or video fool the face recognition?", answer: "No. The terminal combines active challenges such as blink or head-turn with passive liveness detection, so printed photos and screen replays are rejected." },
+      { question: "Does it work without internet?", answer: "Yes. It is offline-first: punches are stored locally in an SQLite queue and synced to the cloud automatically when the connection returns." },
+      { question: "Does attendance connect to payroll?", answer: "Yes. An embedded salary engine applies late fines, overtime and incentive slabs, synchronized with the client's payroll suite." }
+    ],
+    technologies: ["Python", "PySide6", "OpenCV", "InsightFace", "MediaPipe", "SQLite", "Supabase"],
+    testimonial: { quote: "", author: "", role: "", image: "", verified: false },
+    gallery: [],
+    seo: {
+      metaTitle: "Attendance Kiosk Case Study | Face-Recognition Attendance System | TheUniPick",
+      metaDescription: "How TheUniPick built a face-recognition attendance kiosk with anti-spoofing, an offline-first queue and payroll sync, using Python, PySide6 and OpenCV.",
+      secondaryKeywords: ["face recognition attendance system", "biometric attendance software India", "anti-spoofing attendance", "custom attendance kiosk", "attendance payroll software"]
+    }
+  },
+  "billtrackr": {
+    id: "billtrackr",
+    title: "BillTrackr",
+    client: "Bimavivad Pvt Ltd",
+    industry: "Multi-Tenant PWA · Expense Management",
+    role: "Full-Stack Web Application Development",
+    timeline: "Delivered (v1.0.1)",
+    overview: "BillTrackr is a mobile-first, multi-tenant expense-tracking PWA for field executives and owners. Workers capture receipts on their phone, owners approve and analyse expenses in real time, and a superadmin manages multiple companies, all built on Next.js with role-based access.",
+    tagline: "A mobile-first, multi-tenant expense tracker with receipt capture and owner approvals.",
+    heroImage: "/herosectionimage.png",
+    stats: [
+      { label: "Type", value: "Installable PWA", trend: "Next.js 15" },
+      { label: "Roles", value: "3 Roles", trend: "Worker / Owner / Superadmin" },
+      { label: "Receipts", value: "QR + Camera", trend: "Client-side compression" }
+    ],
+    aboutClient: "Field teams spend on the move, but owners usually only see those expenses at month-end accounting. The client wanted real-time visibility and approvals, with receipts captured right at the point of spend.",
+    executiveSummary: "BillTrackr lets field workers add an expense and capture a receipt on their phone in seconds, with the image compressed on the device to save bandwidth. Owners review, approve or reject expenses with analytics, and a superadmin runs it across multiple companies, all behind role-based access.",
+    challenge: {
+      description: "Owners lacked real-time visibility into field spending, and high-resolution phone photos made receipt capture slow and storage-heavy.",
+      painPoints: [
+        "Expenses were only visible at month-end accounting",
+        "Large phone photos overloaded bandwidth and storage",
+        "Multiple companies needed isolated data under one system",
+        "Owners needed to approve or reject expenses quickly"
+      ]
+    },
+    challengesAndSolutions: [
+      { challenge: "Owners had no visibility into field expenses until month-end", solution: "A real-time owner dashboard with approval controls and analytics", businessBenefit: "Spending is seen and approved as it happens" },
+      { challenge: "High-resolution receipt photos were slow and storage-heavy", solution: "Client-side image compression and QR receipt decoding before upload", businessBenefit: "Fast capture on any phone with far lower storage cost" },
+      { challenge: "Several companies needed to run under one system without data mixing", solution: "Multi-tenant architecture with a superadmin role and strict tenant isolation", businessBenefit: "One platform safely serves many companies" }
+    ],
+    keyHighlights: [
+      { title: "Receipt Capture with Compression", description: "Add Bill and My Bills flows with on-device photo compression and QR receipt decoding that auto-reads GSTIN, date and total." },
+      { title: "Owner Review Dashboard", description: "Interactive analytics with one-click approve or reject and email notifications." },
+      { title: "Three-Role Access", description: "Worker, Owner and Superadmin roles with NextAuth-based role gating." },
+      { title: "Installable PWA", description: "A mobile-first progressive web app that installs to the home screen." }
+    ],
+    architectureFlow: [
+      { step: "01", title: "Worker Capture", subtitle: "Mobile PWA", description: "Field workers add expenses and capture receipts on their phone.", techTag: "Next.js PWA" },
+      { step: "02", title: "Compression & Decode", subtitle: "Client-Side", description: "Images are compressed on-device and QR receipts decoded before upload.", techTag: "Client Processing" },
+      { step: "03", title: "Role-Gated Backend", subtitle: "NextAuth + Drizzle", description: "Role-based access controls what each worker, owner and superadmin can see.", techTag: "NextAuth & Drizzle" },
+      { step: "04", title: "Owner Analytics", subtitle: "Vercel Postgres & Blob", description: "Owners review, approve and analyse expenses with data stored in Vercel Postgres and Blob.", techTag: "Vercel Postgres & Blob" }
+    ],
+    approach: [
+      { phase: "Role & Tenant Design", description: "Mapped worker, owner and superadmin roles and multi-tenant isolation.", duration: "Phase 1" },
+      { phase: "Capture & Compression", description: "Built the receipt capture, on-device compression and QR decoding.", duration: "Phase 2" },
+      { phase: "Owner Dashboard", description: "Built approvals, analytics and email notifications.", duration: "Phase 3" },
+      { phase: "PWA & Delivery", description: "Packaged the installable PWA and shipped v1.0.1.", duration: "Phase 4" }
+    ],
+    outcomes: [
+      "Real-time visibility and approval of field expenses",
+      "Fast receipt capture with on-device compression and QR decoding",
+      "Multi-tenant support for several companies under one system",
+      "Installable mobile-first PWA with role-based access"
+    ],
+    clientValueLongTerm: "BillTrackr moves expense control from month-end to real time, cutting reconciliation effort and giving owners a live view of company spending.",
+    faqs: [
+      { question: "Can workers capture receipts on their phone?", answer: "Yes. Workers add an expense and capture the receipt on their phone, with the image compressed on-device and the QR auto-read for GSTIN, date and total." },
+      { question: "Can one system serve multiple companies?", answer: "Yes. BillTrackr is multi-tenant with a superadmin role and strict data isolation, so several companies run under one platform." },
+      { question: "Is it an app or a website?", answer: "It is an installable progressive web app, so it works in the browser and can be added to the phone home screen without an app store." }
+    ],
+    technologies: ["Next.js", "React", "NextAuth", "Drizzle ORM", "Vercel Postgres", "Vercel Blob", "TypeScript"],
+    testimonial: { quote: "", author: "", role: "", image: "", verified: false },
+    gallery: [],
+    seo: {
+      metaTitle: "BillTrackr Case Study | Multi-Tenant Expense Tracking PWA | TheUniPick",
+      metaDescription: "How TheUniPick built BillTrackr, a mobile-first multi-tenant expense-tracking PWA with receipt capture, QR decoding and owner approvals on Next.js.",
+      secondaryKeywords: ["expense tracking app development", "multi-tenant PWA", "receipt capture app", "custom expense management software", "Next.js PWA development"]
+    }
+  },
+  "reviewgini": {
+    id: "reviewgini",
+    title: "ReviewGini",
+    client: "TheUniPick Studio (own product)",
+    industry: "SaaS · Reputation & Reviews",
+    role: "Founder, Full-Stack Product Development",
+    timeline: "Live SaaS product",
+    liveUrl: "https://reviewgini.in",
+    overview: "ReviewGini is TheUniPick Studio's own Google-review growth SaaS for local businesses. It routes happy customers to public Google reviews while catching unhappy feedback privately first, with per-business pages, AI-assisted review wording and de-duplication.",
+    tagline: "A Google-review growth SaaS that sends happy customers public and catches unhappy feedback privately.",
+    heroImage: "/herosectionimage.png",
+    stats: [
+      { label: "Type", value: "SaaS Product", trend: "Own build" },
+      { label: "Routing", value: "Smart", trend: "4-5 star vs 1-3 star" },
+      { label: "Per-Business", value: "Dynamic Pages", trend: "/r/[slug]" }
+    ],
+    aboutClient: "Local businesses live and die by their Google rating, but most get few reviews and the occasional bad one lands in public. ReviewGini helps them collect more positive reviews while giving unhappy customers a private channel first.",
+    executiveSummary: "ReviewGini gives each business its own review page where satisfied customers are guided to leave a public Google review in a couple of taps, while lower ratings are routed to a private feedback form. AI helps draft review wording, and a de-duplication layer keeps the flow clean.",
+    challenge: {
+      description: "Local businesses need more public reviews without inviting unhappy customers to post negatively in public, and the collection flow has to be effortless on mobile.",
+      painPoints: [
+        "Too few customers leave Google reviews",
+        "Unhappy feedback lands in public instead of reaching the owner first",
+        "Writing a review from scratch is friction for customers",
+        "The flow has to work reliably across mobile browsers"
+      ]
+    },
+    challengesAndSolutions: [
+      { challenge: "Businesses struggled to collect enough positive public reviews", solution: "A tap-friendly review flow with per-business pages and one-click copy to Google", businessBenefit: "More public reviews with far less customer effort" },
+      { challenge: "Negative feedback went straight to public reviews", solution: "Smart routing that sends 4-5 star experiences to Google and 1-3 star feedback to a private form", businessBenefit: "Owners hear and fix issues before they go public" },
+      { challenge: "Writing a review from scratch was friction", solution: "AI-assisted review wording with a one-click copy, backed by de-duplication", businessBenefit: "Customers post quickly with genuine, varied wording" }
+    ],
+    keyHighlights: [
+      { title: "Smart Sentiment Routing", description: "Happy customers are guided to public Google reviews, unhappy ones to a private feedback form." },
+      { title: "Per-Business Review Pages", description: "Dynamic /r/[slug] pages with pre-loaded templates for each business." },
+      { title: "AI Review Wording", description: "AI-assisted review drafting with one-click copy to reduce customer effort." },
+      { title: "Reliable Mobile Redirects", description: "Dependable redirects to Google Maps and Reviews across mobile browsers." }
+    ],
+    architectureFlow: [
+      { step: "01", title: "Customer Taps Link", subtitle: "Per-Business Page", description: "A customer opens the business's review page from a link or QR.", techTag: "Next.js" },
+      { step: "02", title: "Sentiment Routing", subtitle: "Rating Flow", description: "High ratings route to Google, lower ratings to a private feedback form.", techTag: "Routing Logic" },
+      { step: "03", title: "AI Wording & Copy", subtitle: "OpenAI", description: "AI drafts review wording with one-click copy and de-duplication.", techTag: "OpenAI" },
+      { step: "04", title: "Data & Tracking", subtitle: "Supabase", description: "Business profiles, templates and usage are stored in Supabase.", techTag: "Supabase" }
+    ],
+    approach: [
+      { phase: "Product & Flow Design", description: "Designed the review-collection flow and sentiment routing.", duration: "Phase 1" },
+      { phase: "Per-Business Pages", description: "Built dynamic business pages and review templates.", duration: "Phase 2" },
+      { phase: "AI & De-duplication", description: "Added AI review wording and a de-duplication layer.", duration: "Phase 3" },
+      { phase: "Launch & Iteration", description: "Launched the SaaS and iterated on the mobile flow.", duration: "Ongoing" }
+    ],
+    outcomes: [
+      "A working Google-review growth SaaS with per-business pages",
+      "Smart routing that keeps unhappy feedback private first",
+      "AI-assisted review wording with one-click copy",
+      "Reliable mobile redirects to Google Maps and Reviews"
+    ],
+    clientValueLongTerm: "ReviewGini shows TheUniPick Studio building and running its own SaaS end to end, from product flow and AI integration to the operational side of onboarding businesses.",
+    faqs: [
+      { question: "How does ReviewGini keep bad reviews private?", answer: "It routes experiences by rating: happy customers are guided to leave a public Google review, while lower ratings are sent to a private feedback form so the owner can respond first." },
+      { question: "Does it make leaving a review easier?", answer: "Yes. Each business gets its own page with AI-assisted review wording and one-click copy, so customers can post in a couple of taps." },
+      { question: "Is ReviewGini a TheUniPick product?", answer: "Yes. ReviewGini is TheUniPick Studio's own SaaS product, which is why we understand the full product and operational side, not just the code." }
+    ],
+    technologies: ["Next.js", "React", "TypeScript", "Supabase", "OpenAI", "Tailwind"],
+    testimonial: { quote: "", author: "", role: "", image: "", verified: false },
+    gallery: [],
+    seo: {
+      metaTitle: "ReviewGini Case Study | Google Review Growth SaaS | TheUniPick",
+      metaDescription: "How TheUniPick built ReviewGini, a Google-review growth SaaS with smart sentiment routing, per-business pages and AI-assisted review wording.",
+      secondaryKeywords: ["google review software", "review collection SaaS", "reputation management tool", "SaaS development India", "AI review generator"]
+    }
   }
 };
 

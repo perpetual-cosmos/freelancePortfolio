@@ -20,20 +20,20 @@ export async function generateMetadata({ params }: { params: Promise<{ service: 
   const metaDescription = `${service.description} ${service.tagline}. Professional full-stack & growth engineering by Tarun Singh.`;
 
   return {
-    title: metaTitle,
+    title: { absolute: metaTitle },
     description: metaDescription,
-    keywords: [service.title, service.category, ...service.stack, 'freelancer India', 'TheUniPick'],
+    keywords: [service.title, service.category, ...service.stack, 'custom software development India', 'software development company', 'TheUniPick Studio'],
     alternates: {
-      canonical: `https://theunipick.com/services/${service.slug}`,
+      canonical: `https://www.theunipick.com/services/${service.slug}`,
     },
     openGraph: {
       title: metaTitle,
       description: metaDescription,
-      url: `https://theunipick.com/services/${service.slug}`,
+      url: `https://www.theunipick.com/services/${service.slug}`,
       siteName: 'TheUniPick',
       images: [
         {
-          url: 'https://theunipick.com/theunipicklogo.png',
+          url: 'https://www.theunipick.com/theunipicklogo.png',
           width: 1200,
           height: 630,
           alt: service.title,
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ service: 
       title: metaTitle,
       description: metaDescription,
       creator: '@perpetual_cosmos',
-      images: ['https://theunipick.com/theunipicklogo.png'],
+      images: ['https://www.theunipick.com/theunipicklogo.png'],
     },
   };
 }
@@ -62,11 +62,11 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
   const jsonLdGraph: Record<string, any>[] = [
     {
       '@type': 'Service',
-      '@id': `https://theunipick.com/services/${service.slug}#service`,
+      '@id': `https://www.theunipick.com/services/${service.slug}#service`,
       'name': service.title,
       'description': service.description,
       'provider': {
-        '@id': 'https://theunipick.com/#organization',
+        '@id': 'https://www.theunipick.com/#organization',
       },
       'areaServed': 'Global',
       'offers': {
@@ -80,25 +80,25 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
     },
     {
       '@type': 'BreadcrumbList',
-      '@id': `https://theunipick.com/services/${service.slug}#breadcrumb`,
+      '@id': `https://www.theunipick.com/services/${service.slug}#breadcrumb`,
       'itemListElement': [
         {
           '@type': 'ListItem',
           'position': 1,
           'name': 'Home',
-          'item': 'https://theunipick.com',
+          'item': 'https://www.theunipick.com',
         },
         {
           '@type': 'ListItem',
           'position': 2,
           'name': 'Services',
-          'item': 'https://theunipick.com/services',
+          'item': 'https://www.theunipick.com/services',
         },
         {
           '@type': 'ListItem',
           'position': 3,
           'name': service.title,
-          'item': `https://theunipick.com/services/${service.slug}`,
+          'item': `https://www.theunipick.com/services/${service.slug}`,
         },
       ],
     },
@@ -107,7 +107,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
   if (service.faq && service.faq.length > 0) {
     jsonLdGraph.push({
       '@type': 'FAQPage',
-      '@id': `https://theunipick.com/services/${service.slug}#faq`,
+      '@id': `https://www.theunipick.com/services/${service.slug}#faq`,
       'mainEntity': service.faq.map((item) => ({
         '@type': 'Question',
         'name': item.q,

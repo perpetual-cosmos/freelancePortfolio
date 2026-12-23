@@ -3,25 +3,25 @@ import PricingClient from './PricingClient';
 import { pricingFaqs } from '@/data/pricingFaqs';
 
 export const metadata: Metadata = {
-  title: 'Freelance Web Development & SEO Pricing | Tarun Singh  TheUniPick',
+  title: { absolute: 'Pricing — Websites, Software, AI & SEO | TheUniPick' },
   description: 'Website, e-commerce, web app, SEO and automation packages with the scope listed. Business website from ₹18,000 in India; international prices in USD.',
   alternates: {
-    canonical: 'https://theunipick.com/pricing',
+    canonical: 'https://www.theunipick.com/pricing',
   },
   openGraph: {
-    title: 'Freelance Web Development & SEO Pricing | TheUniPick',
+    title: 'Pricing — Websites, Software, AI & SEO | TheUniPick',
     description: 'Website, store, software, SEO and automation packages with clear scope. Prices in INR and USD.',
-    url: 'https://theunipick.com/pricing',
+    url: 'https://www.theunipick.com/pricing',
     siteName: 'TheUniPick',
-    images: [{ url: 'https://theunipick.com/theunipicklogo.png', width: 1200, height: 630, alt: 'TheUniPick Pricing' }],
+    images: [{ url: 'https://www.theunipick.com/theunipicklogo.png', width: 1200, height: 630, alt: 'TheUniPick Pricing' }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Freelance Web Development & SEO Pricing | TheUniPick',
+    title: 'Pricing — Websites, Software, AI & SEO | TheUniPick',
     description: 'Clear package prices for websites, software and SEO, in INR and USD.',
     creator: '@perpetual_cosmos',
-    images: ['https://theunipick.com/theunipicklogo.png'],
+    images: ['https://www.theunipick.com/theunipicklogo.png'],
   },
 };
 
@@ -32,7 +32,7 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'FAQPage',
-      '@id': 'https://theunipick.com/pricing#faq',
+      '@id': 'https://www.theunipick.com/pricing#faq',
       'mainEntity': faqs.map((f) => ({
         '@type': 'Question',
         'name': f.q,
@@ -44,19 +44,19 @@ const jsonLd = {
     },
     {
       '@type': 'BreadcrumbList',
-      '@id': 'https://theunipick.com/pricing#breadcrumb',
+      '@id': 'https://www.theunipick.com/pricing#breadcrumb',
       'itemListElement': [
         {
           '@type': 'ListItem',
           'position': 1,
           'name': 'Home',
-          'item': 'https://theunipick.com',
+          'item': 'https://www.theunipick.com',
         },
         {
           '@type': 'ListItem',
           'position': 2,
           'name': 'Pricing',
-          'item': 'https://theunipick.com/pricing',
+          'item': 'https://www.theunipick.com/pricing',
         },
       ],
     },
